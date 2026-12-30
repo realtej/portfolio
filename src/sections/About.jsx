@@ -47,7 +47,6 @@ const PROCESS_STEPS = [
 export function About() {
   const [activeTab, setActiveTab] = useState('philosophy');
   const [copied, setCopied] = useState(false);
-  const [catAwake, setCatAwake] = useState(false);
 
   const currentSnippet = SNIPPET_TABS[activeTab];
 
@@ -62,7 +61,7 @@ export function About() {
   };
 
   return (
-    <section id="about" className="section section--beige" aria-label="About">
+    <section id="about" className="section" aria-label="About">
       <div className="container">
         <SectionHeading
           index="02 // ABOUT.EXE"
@@ -101,35 +100,6 @@ export function About() {
                 </div>
               </div>
             </article>
-
-            <div className="studio-collage">
-              <div className="studio-collage__frame tilt-right">
-                <img
-                  src="/images/cozy-bookshelf.png"
-                  alt="Pixel art cozy bookshelf"
-                  className="studio-collage__img"
-                />
-                <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--ink-dark-muted)' }}>
-                  studio.shelf // notes
-                </span>
-              </div>
-
-              <button
-                type="button"
-                className="studio-cat-btn tilt-left"
-                onClick={() => setCatAwake((prev) => !prev)}
-                aria-label="Interact with the sleeping studio cat"
-              >
-                <img
-                  src="/images/sleeping-cat.png"
-                  alt="Sleeping pixel cat"
-                  className="studio-cat-img"
-                />
-                <span className="studio-cat-bubble">
-                  {catAwake ? 'Zzz... debugging in dreams.' : 'psst — click me'}
-                </span>
-              </button>
-            </div>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>

@@ -33,7 +33,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="section section--dark" aria-label="Contact">
+    <section id="contact" className="section" aria-label="Contact">
       <div className="container">
         <SectionHeading
           index="08 // CONTACT"

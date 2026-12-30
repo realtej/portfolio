@@ -26,6 +26,22 @@ const SECTION_IDS = [
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('home');
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('realtej-theme') || 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('realtej-theme', theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
 
   useEffect(() => {
     const navObserver = new IntersectionObserver(
@@ -64,25 +80,29 @@ export default function App() {
     };
   }, []);
 
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  };
+
   return (
     <>
       <ScrollProgress />
-      <Navbar activeSection={activeSection} />
+      <Navbar activeSection={activeSection} theme={theme} onToggleTheme={toggleTheme} />
       <main>
         <Home />
         <MarqueeBanner />
         <About />
-        <SectionDivider marker="0x03 // SELECTED SYSTEMS" variant="beige-to-dark" />
+        <SectionDivider marker="0x03 // SELECTED SYSTEMS" />
         <Projects />
-        <SectionDivider marker="0x04 // TOOLKIT & CRAFT" variant="dark-to-light" />
+        <SectionDivider marker="0x04 // TOOLKIT & CRAFT" />
         <Stack />
-        <SectionDivider marker="0x05 // CREDENTIALS" variant="light" />
+        <SectionDivider marker="0x05 // CREDENTIALS" />
         <Achievements />
-        <SectionDivider marker="0x06 // TIMELINE" variant="beige-to-dark" />
+        <SectionDivider marker="0x06 // TIMELINE" />
         <Journey />
-        <SectionDivider marker="0x07 // DEV JOURNAL" variant="dark-to-light" />
+        <SectionDivider marker="0x07 // DEV JOURNAL" />
         <WorkLog />
-        <SectionDivider marker="0x08 // CONNECT" variant="light-to-dark" />
+        <SectionDivider marker="0x08 // CONNECT" />
         <Contact />
       </main>
       <Footer />

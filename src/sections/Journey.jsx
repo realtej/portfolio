@@ -3,7 +3,7 @@ import { JOURNEY_ITEMS } from '../data/journey';
 
 export function Journey() {
   return (
-    <section id="journey" className="section section--dark" aria-label="Journey">
+    <section id="journey" className="section" aria-label="Journey">
       <div className="container">
         <SectionHeading
           index="06 // JOURNEY"

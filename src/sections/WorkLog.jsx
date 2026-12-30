@@ -11,7 +11,7 @@ export function WorkLog() {
       : WORKLOG_ENTRIES.filter((entry) => entry.category === selectedCategory);
 
   return (
-    <section id="worklog" className="section section--cream" aria-label="WorkLog">
+    <section id="worklog" className="section" aria-label="WorkLog">
       <div className="container">
         <div className="worklog-asymmetric">
           <div className="worklog-rail">

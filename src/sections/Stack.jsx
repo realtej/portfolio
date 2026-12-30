@@ -47,7 +47,7 @@ function TechLogoTile({ item }) {
 
 export function Stack() {
   return (
-    <section id="stack" className="section section--gallery" aria-label="Technology Stack">
+    <section id="stack" className="section" aria-label="Technology Stack">
       <div className="container">
         <div className="stack-asymmetric">
           <div className="stack-aside">

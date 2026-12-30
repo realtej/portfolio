@@ -3,15 +3,15 @@ import { SocialLinks } from '../components/SocialLinks';
 
 export function Home() {
   return (
-    <section id="home" className="section section--cream section--hero is-visible" aria-label="Home">
+    <section id="home" className="section section--hero is-visible" aria-label="Home">
       <div className="container">
         <div className="hero-top-strip">
           <span className="status-pill">
             <span className="status-dot status-dot--pulse" aria-hidden="true" />
             <span>Building CartVia &amp; T.H.E.I.A · Open to collaboration</span>
           </span>
-          <span className="mono" style={{ fontSize: '0.74rem', color: 'var(--ink-dark-muted)' }}>
-            PUNE, INDIA · 18.52° N
+          <span className="mono" style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+            PUNE, INDIA · @REALTEJ
           </span>
         </div>
 
@@ -19,14 +19,19 @@ export function Home() {
           <div className="hero-identity">
             <div className="hero-eyebrow-row">
               <span className="tag tag--olive">PORTFOLIO // EDITION 2026</span>
-              <span className="mono" style={{ fontSize: '0.76rem', color: 'var(--ink-dark-muted)' }}>
-                @realtej
-              </span>
             </div>
 
-            <h1 className="hero-name">
-              Sarthak <span className="hero-name__serif">Bhujbal</span>
+            <h1 className="hero-brand-wrap">
+              <img
+                src="/assets/realtej-jagged.png"
+                alt="REALTEJ"
+                className="hero-jagged-logo"
+              />
             </h1>
+
+            <p className="hero-name-small">
+              Sarthak <span className="hero-name__serif">Bhujbal</span>
+            </p>
 
             <p className="hero-role">
               Aspiring Full Stack Developer · Systems &amp; Creative Software
@@ -41,10 +46,10 @@ export function Home() {
               <a href="#projects" className="btn btn--olive">
                 Explore Projects
               </a>
-              <a href="#worklog" className="btn btn--light">
+              <a href="#worklog" className="btn">
                 Read WorkLog
               </a>
-              <a href="#contact" className="btn btn--light-ghost">
+              <a href="#contact" className="btn btn--ghost">
                 Get in Touch
               </a>
             </div>

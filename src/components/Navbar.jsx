@@ -12,7 +12,7 @@ const NAV_ITEMS = [
   { id: 'contact', num: '08', label: 'Contact' },
 ];
 
-export function Navbar({ activeSection }) {
+export function Navbar({ activeSection, theme, onToggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const handleLinkClick = () => {
@@ -26,7 +26,6 @@ export function Navbar({ activeSection }) {
           <a href="#home" className="navbar__brand">
             <span className="navbar__brand-dot" aria-hidden="true" />
             <span>REALTEJ</span>
-            <span className="navbar__brand-tag">studio</span>
           </a>
 
           <ul className="navbar__links">
@@ -45,15 +44,28 @@ export function Navbar({ activeSection }) {
             ))}
           </ul>
 
-          <button
-            type="button"
-            className="navbar__toggle"
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            {menuOpen ? <CloseIcon /> : <MenuIcon />}
-          </button>
+          <div className="navbar__actions">
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={onToggleTheme}
+              aria-label={`Switch to ${theme === 'light' ? 'dark' : 'cozy light'} theme`}
+              title={`Switch to ${theme === 'light' ? 'Dark Studio' : 'Cozy Light'} theme`}
+            >
+              <span className="theme-toggle__dot" aria-hidden="true" />
+              <span>{theme === 'light' ? 'Dark' : 'Cozy'}</span>
+            </button>
+
+            <button
+              type="button"
+              className="navbar__toggle"
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((prev) => !prev)}
+            >
+              {menuOpen ? <CloseIcon /> : <MenuIcon />}
+            </button>
+          </div>
         </div>
       </nav>
 
