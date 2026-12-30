@@ -1,11 +1,12 @@
 @media (max-width: 1024px) {
-  .projects-grid,
-  .achievements-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .stack-asymmetric,
+  .worklog-asymmetric,
+  .journey-asymmetric {
+    grid-template-columns: 1fr;
   }
 
-  .sticker-gallery__grid {
-    grid-template-columns: repeat(2, 1fr);
+  .stack-aside {
+    position: static;
   }
 
   .oss-stats {
@@ -25,17 +26,27 @@
   }
 
   .hero-grid,
-  .about-grid,
+  .about-editorial-grid,
+  .projects-grid,
   .contact-grid,
-  .stack-grid,
+  .stack-bento,
   .oss-repos {
     grid-template-columns: 1fr;
+  }
+
+  .hero-hanging-plant {
+    width: 78px;
+    right: 2%;
+  }
+
+  .contact-vine-accent {
+    display: none;
   }
 }
 
 @media (max-width: 640px) {
   .container {
-    padding: 0 16px;
+    padding: 0 18px;
   }
 
   .section {
@@ -45,12 +56,6 @@
   .section--hero {
     padding-top: 24px;
     padding-bottom: 56px;
-  }
-
-  .projects-grid,
-  .achievements-grid,
-  .sticker-gallery__grid {
-    grid-template-columns: 1fr;
   }
 
   .tech-popover {
@@ -66,17 +71,5 @@
   .tech-tile:hover .tech-popover,
   .tech-tile:focus-visible .tech-popover {
     transform: translateX(0) translateY(0);
-  }
-
-  .hero-banner-img {
-    height: 110px;
-  }
-
-  .hero-wordmark {
-    width: 190px;
-  }
-
-  .oss-stats {
-    grid-template-columns: repeat(2, 1fr);
   }
 }

@@ -37,6 +37,7 @@ const SNIPPET_TABS = {
 export function About() {
   const [activeTab, setActiveTab] = useState('philosophy');
   const [copied, setCopied] = useState(false);
+  const [catAwake, setCatAwake] = useState(false);
 
   const currentSnippet = SNIPPET_TABS[activeTab];
 
@@ -51,7 +52,7 @@ export function About() {
   };
 
   return (
-    <section id="about" className="section" aria-label="About">
+    <section id="about" className="section section--beige" aria-label="About">
       <div className="container">
         <SectionHeading
           index="02 // ABOUT"
@@ -59,28 +60,58 @@ export function About() {
           subtitle="Always curious. Always experimenting. Always building."
         />
 
-        <div className="about-grid">
-          <div className="about-prose">
-            <p>
-              Hey! I&apos;m <strong>Sarthak Bhujbal</strong> (<code>@realtej</code>), a Computer
-              Engineering student at <strong>JSPM&apos;s Jayawantrao Sawant Polytechnic</strong>{' '}
-              (2024–2027), based in Pune, India.
-            </p>
-            <p>
-              I started with a simple habit of wondering,{' '}
-              <em>&ldquo;What if I built that myself?&rdquo;</em> That curiosity pulls me across
-              the stack—from writing backend APIs in Spring Boot and designing React interfaces to
-              experimenting with local AI, automation, and connected IoT hardware.
-            </p>
-            <p>
-              I don&apos;t want to just collect a checklist of technologies. I want to understand
-              how technologies connect, how systems work together under the hood, and how a simple
-              idea can grow into a reliable, meaningful product.
-            </p>
-            <p>
-              I&apos;m still learning, breaking things, fixing them, and occasionally wondering why
-              something worked before I touched it. Every project teaches me something real.
-            </p>
+        <div className="about-editorial-grid">
+          <div className="about-prose-col">
+            <blockquote className="editorial-quote">
+              “What if I built that myself?”
+            </blockquote>
+
+            <div className="about-prose">
+              <p>
+                Hey! I&apos;m <strong>Sarthak Bhujbal</strong> (<code>@realtej</code>), a Computer
+                Engineering student at <strong>JSPM&apos;s Jayawantrao Sawant Polytechnic</strong>{' '}
+                (2024–2027), based in Pune, India.
+              </p>
+              <p>
+                That single question pulls me across the stack—from writing backend APIs in Spring
+                Boot and designing React interfaces to experimenting with local AI, automation, and
+                connected IoT hardware.
+              </p>
+              <p>
+                I don&apos;t want to just collect a checklist of technologies. I want to understand
+                how technologies connect, how systems work together under the hood, and how a simple
+                idea can grow into a reliable, meaningful product.
+              </p>
+            </div>
+
+            <div className="studio-collage">
+              <div className="studio-collage__frame">
+                <img
+                  src="/images/cozy-bookshelf.png"
+                  alt="Pixel art cozy bookshelf"
+                  className="studio-collage__img"
+                />
+                <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--ink-dark-muted)' }}>
+                  studio.shelf // books &amp; notes
+                </span>
+              </div>
+
+              <button
+                type="button"
+                className="studio-cat-btn"
+                onClick={() => setCatAwake((prev) => !prev)}
+                aria-label="Interact with the sleeping studio cat"
+              >
+                <img
+                  src="/images/sleeping-cat.png"
+                  alt="Sleeping pixel cat"
+                  className="studio-cat-img"
+                />
+                <span className="studio-cat-bubble">
+                  {catAwake ? 'Zzz... debugging in dreams.' : 'psst — click me'}
+                </span>
+              </button>
+            </div>
           </div>
 
           <div className="code-window" aria-label="Developer Config Snippet">
@@ -88,7 +119,7 @@ export function About() {
               <div className="window-chrome__dots" aria-hidden="true">
                 <span className="window-dot window-dot--red" />
                 <span className="window-dot window-dot--amber" />
-                <span className="window-dot window-dot--muted" />
+                <span className="window-dot window-dot--olive" />
               </div>
 
               <div className="window-tabs" role="tablist" aria-label="Snippet files">

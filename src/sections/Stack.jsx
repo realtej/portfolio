@@ -47,34 +47,51 @@ function TechLogoTile({ item }) {
 
 export function Stack() {
   return (
-    <section id="stack" className="section" aria-label="Technology Stack">
+    <section id="stack" className="section section--gallery" aria-label="Technology Stack">
       <div className="container">
-        <SectionHeading
-          index="04 // STACK"
-          title="Tools, Languages &amp; Explorations"
-          subtitle="Hover or focus any logo to inspect its role and how I use it today."
-        />
+        <div className="stack-asymmetric">
+          <div className="stack-aside">
+            <SectionHeading
+              index="04 // STACK"
+              title="Tools, Languages &amp; Explorations"
+              subtitle="Hover or focus any logo to inspect its role and how I use it today."
+            />
 
-        <div className="stack-legend" aria-label="Proficiency Legend">
-          {STACK_LEVELS.map((lvl) => (
-            <span key={lvl.key} className="tag">
-              <span className={`stack-dot stack-dot--${lvl.key}`} aria-hidden="true" />
-              <span>{lvl.label}</span>
-            </span>
-          ))}
-        </div>
+            <div className="stack-legend" aria-label="Proficiency Legend">
+              {STACK_LEVELS.map((lvl) => (
+                <span key={lvl.key} className="tag tag--light">
+                  <span className={`stack-dot stack-dot--${lvl.key}`} aria-hidden="true" />
+                  <span>{lvl.label}</span>
+                </span>
+              ))}
+            </div>
 
-        <div className="stack-grid">
-          {STACK_CATEGORIES.map((category) => (
-            <article key={category.id} className="stack-card">
-              <h3 className="stack-card__title">{category.title}</h3>
-              <div className="tech-logo-grid">
-                {category.items.map((item) => (
-                  <TechLogoTile key={`${category.id}-${item.name}`} item={item} />
-                ))}
-              </div>
-            </article>
-          ))}
+            <div className="stack-botanical-note">
+              <img
+                src="/images/pixel-ivy.png"
+                alt=""
+                className="stack-botanical-note__img"
+                aria-hidden="true"
+              />
+              <p>
+                Grouped by domain—distinguishing daily tools from technologies I am actively
+                learning or experimenting with.
+              </p>
+            </div>
+          </div>
+
+          <div className="stack-bento">
+            {STACK_CATEGORIES.map((category) => (
+              <article key={category.id} className="stack-card">
+                <h3 className="stack-card__title">{category.title}</h3>
+                <div className="tech-logo-grid">
+                  {category.items.map((item) => (
+                    <TechLogoTile key={`${category.id}-${item.name}`} item={item} />
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

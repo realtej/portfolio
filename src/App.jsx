@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
+import { MarqueeBanner } from './components/MarqueeBanner';
 import { Navbar } from './components/Navbar';
 import { ScrollProgress } from './components/ScrollProgress';
 import { SectionDivider } from './components/SectionDivider';
@@ -46,7 +47,7 @@ export default function App() {
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0.06 }
     );
 
     SECTION_IDS.forEach((id) => {
@@ -69,19 +70,19 @@ export default function App() {
       <Navbar activeSection={activeSection} />
       <main>
         <Home />
-        <SectionDivider marker="0x02 // ABOUT" />
+        <MarqueeBanner />
         <About />
-        <SectionDivider marker="0x03 // PROJECTS" />
+        <SectionDivider marker="0x03 // SELECTED SYSTEMS" variant="beige-to-dark" />
         <Projects />
-        <SectionDivider marker="0x04 // STACK" />
+        <SectionDivider marker="0x04 // TOOLKIT & CRAFT" variant="dark-to-light" />
         <Stack />
-        <SectionDivider marker="0x05 // ACHIEVEMENTS" />
+        <SectionDivider marker="0x05 // CREDENTIALS" variant="light" />
         <Achievements />
-        <SectionDivider marker="0x06 // JOURNEY" />
+        <SectionDivider marker="0x06 // TIMELINE" variant="beige-to-dark" />
         <Journey />
-        <SectionDivider marker="0x07 // WORKLOG" />
+        <SectionDivider marker="0x07 // DEV JOURNAL" variant="dark-to-light" />
         <WorkLog />
-        <SectionDivider marker="0x08 // CONTACT" />
+        <SectionDivider marker="0x08 // CONNECT" variant="light-to-dark" />
         <Contact />
       </main>
       <Footer />

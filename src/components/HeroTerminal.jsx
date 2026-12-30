@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 const COMMAND_RESPONSES = {
   help: [
-    'Available commands: whoami, status, projects, stack, philosophy, clear',
+    'commands: whoami, status, projects, stack, philosophy, coffee, meow, clear',
   ],
   whoami: [
     'name     : Sarthak Bhujbal (@realtej)',
@@ -27,9 +27,16 @@ const COMMAND_RESPONSES = {
     '"I don\'t want to just learn a bunch of technologies.',
     ' I want to understand how they connect and work together."',
   ],
+  coffee: [
+    '☕ brewing warm masala chai... [██████████] 100%',
+    'ready to ship clean code.',
+  ],
+  meow: [
+    '(=^･ω･^=)  purr... the studio cat approves your curiosity.',
+  ],
 };
 
-const QUICK_COMMANDS = ['whoami', 'status', 'projects', 'stack', 'philosophy'];
+const QUICK_COMMANDS = ['whoami', 'status', 'projects', 'stack', 'coffee'];
 
 export function HeroTerminal() {
   const [history, setHistory] = useState([
@@ -65,10 +72,10 @@ export function HeroTerminal() {
         <div className="window-chrome__dots" aria-hidden="true">
           <span className="window-dot window-dot--red" />
           <span className="window-dot window-dot--amber" />
-          <span className="window-dot window-dot--muted" />
+          <span className="window-dot window-dot--olive" />
         </div>
-        <span className="window-chrome__title">realtej@pune:~/portfolio</span>
-        <span className="tag tag--accent">LIVE</span>
+        <span className="window-chrome__title">realtej@studio:~/portfolio</span>
+        <span className="tag tag--brass">LIVE</span>
       </div>
 
       <div className="terminal-window__body">
@@ -81,7 +88,7 @@ export function HeroTerminal() {
             history.map((entry, idx) => (
               <div key={`${entry.cmd}-${idx}`} className="terminal-block">
                 <div className="terminal-prompt-line">
-                  <span className="terminal-prompt-symbol">$</span>
+                  <span className="terminal-prompt-symbol">›</span>
                   <span>{entry.cmd}</span>
                 </div>
                 {entry.lines.map((line, lineIdx) => (
@@ -108,12 +115,12 @@ export function HeroTerminal() {
         </div>
 
         <form className="terminal-input-row" onSubmit={handleSubmit}>
-          <span className="terminal-prompt-symbol" aria-hidden="true">$</span>
+          <span className="terminal-prompt-symbol" aria-hidden="true">›</span>
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="type a command (help, clear...)"
+            placeholder="type help, meow, clear..."
             aria-label="Terminal command input"
             className="terminal-input"
           />

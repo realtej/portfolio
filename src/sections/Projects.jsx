@@ -51,7 +51,7 @@ export function Projects() {
   }, []);
 
   return (
-    <section id="projects" className="section" aria-label="Projects">
+    <section id="projects" className="section section--dark" aria-label="Projects">
       <div className="container">
         <SectionHeading
           index="03 // PROJECTS"

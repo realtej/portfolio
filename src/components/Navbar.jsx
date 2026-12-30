@@ -24,8 +24,14 @@ export function Navbar({ activeSection }) {
       <nav className="navbar" aria-label="Primary Navigation">
         <div className="container navbar__inner">
           <a href="#home" className="navbar__brand">
-            <span className="navbar__brand-dot" aria-hidden="true" />
+            <img
+              src="/images/pixel-ivy.png"
+              alt=""
+              className="navbar__brand-sprite"
+              aria-hidden="true"
+            />
             <span>REALTEJ</span>
+            <span className="navbar__brand-tag">studio</span>
           </a>
 
           <ul className="navbar__links">

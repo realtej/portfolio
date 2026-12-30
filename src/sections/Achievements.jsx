@@ -13,7 +13,7 @@ export function Achievements() {
       : ACHIEVEMENTS.filter((item) => item.category === selectedCategory);
 
   return (
-    <section id="achievements" className="section" aria-label="Achievements and Certificates">
+    <section id="achievements" className="section section--beige" aria-label="Achievements and Certificates">
       <div className="container">
         <SectionHeading
           index="05 // ACHIEVEMENTS"

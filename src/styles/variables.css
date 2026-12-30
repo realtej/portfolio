@@ -1,44 +1,56 @@
 :root {
-  /* Core Surfaces */
-  --bg-primary: #09090b;
-  --bg-elevated: #111114;
-  --bg-surface: #18181b;
-  --bg-surface-hover: #1f1f24;
+  /* Warm Gallery & Earthy Studio Surfaces */
+  --cream: #f5efe6;
+  --cream-bright: #faf6f0;
+  --beige: #ebe2d3;
+  --beige-deep: #dfd3c0;
+  --charcoal: #1c1917;
+  --charcoal-elevated: #26221f;
+  --charcoal-soft: #312b27;
+  --espresso: #43342c;
 
-  /* Burgundy & Muted Red Accents (aligned with realtej GitHub identity) */
-  --accent: #8b1e24;
-  --accent-hover: #a6262d;
-  --accent-muted: #450a0a;
-  --accent-soft: rgba(139, 30, 36, 0.14);
-  --accent-border: rgba(139, 30, 36, 0.55);
+  /* Harmonious Earthy Accents */
+  --olive: #4a5d23;
+  --moss: #667b3c;
+  --olive-soft: rgba(74, 93, 35, 0.12);
+  --brass: #b89446;
+  --brass-bright: #cfa958;
+  --brass-soft: rgba(184, 148, 70, 0.15);
+  --burgundy: #6b2737;
+  --plum: #5b3248;
+  --burgundy-soft: rgba(107, 39, 55, 0.14);
 
-  /* Borders */
-  --border: #27272a;
-  --border-strong: #3f3f46;
+  /* Ink & Borders (Light Context Defaults) */
+  --ink-dark: #1c1917;
+  --ink-dark-muted: #57534e;
+  --ink-light: #f5efe6;
+  --ink-light-muted: #bfb5a6;
 
-  /* Typography */
-  --text-primary: #e4e4e7;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
+  --border-light: rgba(28, 25, 23, 0.14);
+  --border-light-strong: rgba(28, 25, 23, 0.28);
+  --border-dark: rgba(245, 239, 230, 0.14);
+  --border-dark-strong: rgba(245, 239, 230, 0.26);
 
   /* Status */
-  --status-active: #22c55e;
-  --status-dev: #eab308;
-  --status-exp: #a1a1aa;
+  --status-active: #5a7d32;
+  --status-dev: #b89446;
+  --status-exp: #8b4a5e;
 
-  /* Font Families */
+  /* Typography */
+  --font-serif: 'Instrument Serif', Georgia, serif;
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Layout & Spacing */
-  --container-max: 1120px;
-  --nav-height: 64px;
-  --radius-sm: 3px;
-  --radius-md: 6px;
+  /* Layout */
+  --container-max: 1160px;
+  --nav-height: 68px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
 
-  /* Transitions */
+  /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-fast: 150ms var(--ease-out);
-  --transition-base: 240ms var(--ease-out);
+  --transition-fast: 170ms var(--ease-out);
+  --transition-base: 320ms var(--ease-out);
 }
