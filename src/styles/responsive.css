@@ -1,0 +1,60 @@
+@media (max-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .oss-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .navbar__links {
+    display: none;
+  }
+
+  .navbar__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-grid,
+  .about-grid,
+  .contact-grid,
+  .stack-grid,
+  .oss-repos {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+
+  .section--hero {
+    padding-top: 24px;
+    padding-bottom: 56px;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-banner-img {
+    height: 110px;
+  }
+
+  .hero-wordmark {
+    width: 190px;
+  }
+
+  .oss-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

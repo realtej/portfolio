@@ -1,0 +1,44 @@
+:root {
+  /* Core Surfaces */
+  --bg-primary: #09090b;
+  --bg-elevated: #111114;
+  --bg-surface: #18181b;
+  --bg-surface-hover: #1f1f24;
+
+  /* Burgundy & Muted Red Accents (aligned with realtej GitHub identity) */
+  --accent: #8b1e24;
+  --accent-hover: #a6262d;
+  --accent-muted: #450a0a;
+  --accent-soft: rgba(139, 30, 36, 0.14);
+  --accent-border: rgba(139, 30, 36, 0.55);
+
+  /* Borders */
+  --border: #27272a;
+  --border-strong: #3f3f46;
+
+  /* Typography */
+  --text-primary: #e4e4e7;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  /* Status */
+  --status-active: #22c55e;
+  --status-dev: #eab308;
+  --status-exp: #a1a1aa;
+
+  /* Font Families */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout & Spacing */
+  --container-max: 1120px;
+  --nav-height: 64px;
+  --radius-sm: 3px;
+  --radius-md: 6px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 150ms var(--ease-out);
+  --transition-base: 240ms var(--ease-out);
+}
