@@ -1,8 +1,9 @@
+import { HeroTerminal } from '../components/HeroTerminal';
 import { SocialLinks } from '../components/SocialLinks';
 
 export function Home() {
   return (
-    <section id="home" className="section section--hero" aria-label="Home">
+    <section id="home" className="section section--hero is-visible" aria-label="Home">
       <div className="container">
         <div className="hero-banner-wrap">
           <img
@@ -12,8 +13,8 @@ export function Home() {
           />
           <div className="hero-banner-meta">
             <span className="status-pill">
-              <span className="status-dot" aria-hidden="true" />
-              <span>Building CartVia &amp; T.H.E.I.A · Open to learning &amp; collaboration</span>
+              <span className="status-dot status-dot--pulse" aria-hidden="true" />
+              <span>Building CartVia &amp; T.H.E.I.A · Open to collaboration</span>
             </span>
             <span>PUNE, INDIA · @REALTEJ</span>
           </div>
@@ -45,49 +46,26 @@ export function Home() {
               </a>
             </div>
 
+            <div className="caution-box" style={{ marginBottom: '22px' }}>
+              <img
+                src="/assets/spider-motif.svg"
+                alt=""
+                className="caution-box__icon"
+                aria-hidden="true"
+              />
+              <div>
+                <p className="caution-box__quote">“I sense a bug in the vicinity.”</p>
+                <p className="caution-box__note">
+                  Code is never finished, it only gets better — built with curiosity,
+                  systems thinking, and persistence.
+                </p>
+              </div>
+            </div>
+
             <SocialLinks />
           </div>
 
-          <aside className="hero-card" aria-label="Developer Environment Summary">
-            <div className="hero-card__header">
-              <span>ENV // PROFILE.SYS</span>
-              <span className="tag tag--accent">ACTIVE</span>
-            </div>
-            <div className="hero-card__body">
-              <div className="hero-kv">
-                <span className="hero-kv__label">Identity</span>
-                <span className="hero-kv__value">Sarthak Bhujbal (@realtej)</span>
-              </div>
-              <div className="hero-kv">
-                <span className="hero-kv__label">Education</span>
-                <span className="hero-kv__value">Diploma in Computer Engg. (2024–2027)</span>
-              </div>
-              <div className="hero-kv">
-                <span className="hero-kv__label">Core Focus</span>
-                <span className="hero-kv__value">Full Stack · Spring Boot · React · AI/IoT</span>
-              </div>
-              <div className="hero-kv">
-                <span className="hero-kv__label">Location</span>
-                <span className="hero-kv__value">Pune, India</span>
-              </div>
-
-              <div className="caution-box">
-                <img
-                  src="/assets/spider-motif.svg"
-                  alt=""
-                  className="caution-box__icon"
-                  aria-hidden="true"
-                />
-                <div>
-                  <p className="caution-box__quote">“I sense a bug in the vicinity.”</p>
-                  <p className="caution-box__note">
-                    Code is never finished, it only gets better — built with curiosity,
-                    systems thinking, and persistence.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </aside>
+          <HeroTerminal />
         </div>
       </div>
     </section>

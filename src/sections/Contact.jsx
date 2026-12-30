@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { DownloadIcon, MailIcon } from '../components/Icons';
 import { SectionHeading } from '../components/SectionHeading';
 import { SocialLinks } from '../components/SocialLinks';
-import { StickerGallery } from './StickerGallery';
 
 const CONTACT_EMAIL = 'sarthakbhujbal@gmail.com';
 
@@ -148,7 +147,6 @@ export function Contact() {
           </form>
         </div>
 
-        <StickerGallery />
       </div>
     </section>
   );

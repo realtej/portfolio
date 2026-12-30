@@ -1,6 +1,55 @@
+import { useState } from 'react';
 import { SectionHeading } from '../components/SectionHeading';
 
+const SNIPPET_TABS = {
+  philosophy: {
+    fileName: 'philosophy.js',
+    lines: [
+      'export const mindset = {',
+      '  approach: "systems-first",',
+      '  habit: "What if I built that myself?",',
+      '  principles: [',
+      '    "Understand how layers connect end-to-end",',
+      '    "Build real projects to test every concept",',
+      '    "Break things, fix them, document why",',
+      '  ],',
+      '  motto: "Always curious. Always building.",',
+      '};',
+    ],
+  },
+  interests: {
+    fileName: 'beyond-code.json',
+    lines: [
+      '{',
+      '  "education": "JSPM Jayawantrao Sawant Polytechnic",',
+      '  "program": "Diploma in Computer Engineering (2024–2027)",',
+      '  "creative": [',
+      '    "Photography & Filmmaking",',
+      '    "Movies & Visual Storytelling",',
+      '    "Game Development & 3D Design"',
+      '  ],',
+      '  "focus": "Intersection of engineering & creativity"',
+      '}',
+    ],
+  },
+};
+
 export function About() {
+  const [activeTab, setActiveTab] = useState('philosophy');
+  const [copied, setCopied] = useState(false);
+
+  const currentSnippet = SNIPPET_TABS[activeTab];
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(currentSnippet.lines.join('\n'));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
+  };
+
   return (
     <section id="about" className="section" aria-label="About">
       <div className="container">
@@ -18,10 +67,10 @@ export function About() {
               (2024–2027), based in Pune, India.
             </p>
             <p>
-              I started with a simple habit of wondering, <em>&ldquo;What if I built that myself?&rdquo;</em>{' '}
-              That curiosity pulls me across the stack—from writing backend APIs in Spring Boot and
-              designing React interfaces to experimenting with local AI, automation, and connected
-              IoT hardware.
+              I started with a simple habit of wondering,{' '}
+              <em>&ldquo;What if I built that myself?&rdquo;</em> That curiosity pulls me across
+              the stack—from writing backend APIs in Spring Boot and designing React interfaces to
+              experimenting with local AI, automation, and connected IoT hardware.
             </p>
             <p>
               I don&apos;t want to just collect a checklist of technologies. I want to understand
@@ -30,29 +79,53 @@ export function About() {
             </p>
             <p>
               I&apos;m still learning, breaking things, fixing them, and occasionally wondering why
-              something worked before I touched it. Every project teaches me something real, and I
-              believe the best way to understand a technology is to get your hands dirty and build
-              something with it.
+              something worked before I touched it. Every project teaches me something real.
             </p>
           </div>
 
-          <div className="about-aside">
-            <div className="panel">
-              <h3 className="panel__title">Engineering Principles</h3>
-              <ul className="bullet-list">
-                <li>Understand the system end-to-end before optimizing parts.</li>
-                <li>Build real projects to test every new concept in practice.</li>
-                <li>Keep architecture clean, modular, and honest about trade-offs.</li>
-              </ul>
+          <div className="code-window" aria-label="Developer Config Snippet">
+            <div className="window-chrome">
+              <div className="window-chrome__dots" aria-hidden="true">
+                <span className="window-dot window-dot--red" />
+                <span className="window-dot window-dot--amber" />
+                <span className="window-dot window-dot--muted" />
+              </div>
+
+              <div className="window-tabs" role="tablist" aria-label="Snippet files">
+                {Object.entries(SNIPPET_TABS).map(([key, tab]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === key}
+                    className={`window-tab ${activeTab === key ? 'window-tab--active' : ''}`}
+                    onClick={() => {
+                      setActiveTab(key);
+                      setCopied(false);
+                    }}
+                  >
+                    {tab.fileName}
+                  </button>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                className="window-copy-btn"
+                onClick={handleCopy}
+                aria-label="Copy snippet"
+              >
+                {copied ? 'Copied' : 'Copy'}
+              </button>
             </div>
 
-            <div className="panel">
-              <h3 className="panel__title">Beyond Code</h3>
-              <ul className="bullet-list">
-                <li>Photography, filmmaking, and visual storytelling.</li>
-                <li>Movies, game development, and interactive 3D design.</li>
-                <li>Exploring the intersection of engineering and creative craft.</li>
-              </ul>
+            <div className="code-window__body">
+              {currentSnippet.lines.map((line, index) => (
+                <div key={index} className="code-line">
+                  <span className="code-line__num">{index + 1}</span>
+                  <code className="code-line__text">{line}</code>
+                </div>
+              ))}
             </div>
           </div>
         </div>

@@ -1,68 +1,95 @@
 import { useState } from 'react';
 import { ArrowUpRightIcon, GithubIcon } from './Icons';
 
+const TABS = [
+  { key: 'overview', label: 'Overview' },
+  { key: 'architecture', label: 'Architecture' },
+  { key: 'features', label: 'Features' },
+];
+
 export function ProjectCard({ project }) {
-  const [expanded, setExpanded] = useState(false);
+  const [activeTab, setActiveTab] = useState('overview');
 
   return (
-    <article className="project-card">
-      <div className="project-card__media">
-        {project.image ? (
-          <img
-            src={project.image}
-            alt={`${project.name} preview`}
-            style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '3px' }}
-          />
-        ) : (
-          <div className="project-card__blueprint">
-            <span className="project-card__code">{project.code}</span>
-            <span className="project-card__cat">{project.category}</span>
-          </div>
-        )}
+    <article className="project-window">
+      <div className="window-chrome">
+        <div className="window-chrome__dots" aria-hidden="true">
+          <span className="window-dot window-dot--red" />
+          <span className="window-dot window-dot--amber" />
+          <span className="window-dot window-dot--muted" />
+        </div>
+        <span className="window-chrome__title">{project.fileName}</span>
+        <span className="tag tag--accent">{project.status}</span>
       </div>
 
-      <div className="project-card__body">
+      <div className="project-window__tabs" role="tablist" aria-label={`${project.name} views`}>
+        {TABS.map((tab) => (
+          <button
+            key={tab.key}
+            type="button"
+            role="tab"
+            aria-selected={activeTab === tab.key}
+            className={`window-tab ${activeTab === tab.key ? 'window-tab--active' : ''}`}
+            onClick={() => setActiveTab(tab.key)}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="project-window__body">
         <div className="project-card__top">
-          <h3 className="project-card__title">{project.name}</h3>
-          <span className="tag tag--accent">{project.status}</span>
-        </div>
-
-        <p className="project-card__desc">{project.description}</p>
-
-        <div className="project-card__tags" aria-label="Technologies used">
-          {project.technologies.map((tech) => (
-            <span key={tech} className="tag">
-              {tech}
-            </span>
-          ))}
-        </div>
-
-        {expanded && (
-          <div className="project-card__details">
-            <p className="eyebrow" style={{ marginBottom: '8px' }}>
-              Key Focus &amp; Architecture
-            </p>
-            <ul className="bullet-list">
-              {project.features.map((feat) => (
-                <li key={feat}>{feat}</li>
-              ))}
-            </ul>
+          <div>
+            <span className="eyebrow">{project.category}</span>
+            <h3 className="project-card__title" style={{ marginTop: '4px' }}>
+              {project.name}
+            </h3>
           </div>
+          <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+            {project.code}
+          </span>
+        </div>
+
+        {activeTab === 'overview' && (
+          <>
+            <p className="project-card__desc">{project.description}</p>
+            <div className="project-card__tags" aria-label="Technologies used">
+              {project.technologies.map((tech) => (
+                <span key={tech} className="tag">
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </>
+        )}
+
+        {activeTab === 'architecture' && (
+          <div className="arch-snippet">
+            {project.architecture.map((line, index) => (
+              <div key={index} className="code-line">
+                <span className="code-line__num">{index + 1}</span>
+                <code className="code-line__text">{line}</code>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {activeTab === 'features' && (
+          <ul className="bullet-list">
+            {project.features.map((feat) => (
+              <li key={feat}>{feat}</li>
+            ))}
+          </ul>
         )}
       </div>
 
       <div className="project-card__footer">
-        <button
-          type="button"
-          className="btn btn--ghost"
-          onClick={() => setExpanded((prev) => !prev)}
-          aria-expanded={expanded}
-        >
-          {expanded ? 'Hide Details' : 'Inspect Details'}
-        </button>
+        <span className="mono" style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+          {project.repoUrl ? 'Public Repository' : 'Private Repo · Active Build'}
+        </span>
 
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-          {project.repoUrl ? (
+          {project.repoUrl && (
             <a
               href={project.repoUrl}
               target="_blank"
@@ -72,10 +99,6 @@ export function ProjectCard({ project }) {
               <GithubIcon size={14} />
               <span>Repo</span>
             </a>
-          ) : (
-            <span className="tag" title="Repository is currently private while in development">
-              Private Repo
-            </span>
           )}
 
           {project.demoUrl && (
