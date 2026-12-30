@@ -4,13 +4,6 @@ import { SocialLinks } from '../components/SocialLinks';
 export function Home() {
   return (
     <section id="home" className="section section--cream section--hero is-visible" aria-label="Home">
-      <img
-        src="/images/hanging-plant.png"
-        alt=""
-        className="hero-hanging-plant"
-        aria-hidden="true"
-      />
-
       <div className="container">
         <div className="hero-top-strip">
           <span className="status-pill">

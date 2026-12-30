@@ -34,12 +34,6 @@ export function Contact() {
 
   return (
     <section id="contact" className="section section--dark" aria-label="Contact">
-      <img
-        src="/images/pixel-vine.png"
-        alt=""
-        className="contact-vine-accent"
-        aria-hidden="true"
-      />
       <div className="container">
         <SectionHeading
           index="08 // CONTACT"

@@ -67,12 +67,6 @@ export function Stack() {
             </div>
 
             <div className="stack-botanical-note">
-              <img
-                src="/images/pixel-ivy.png"
-                alt=""
-                className="stack-botanical-note__img"
-                aria-hidden="true"
-              />
               <p>
                 Grouped by domain—distinguishing daily tools from technologies I am actively
                 learning or experimenting with.

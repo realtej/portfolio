@@ -1,40 +1,44 @@
 :root {
-  /* Warm Gallery & Earthy Studio Surfaces */
-  --cream: #f5efe6;
-  --cream-bright: #faf6f0;
-  --beige: #ebe2d3;
-  --beige-deep: #dfd3c0;
-  --charcoal: #1c1917;
-  --charcoal-elevated: #26221f;
-  --charcoal-soft: #312b27;
-  --espresso: #43342c;
+  /* Cozy Warm Earthy Studio Surfaces */
+  --cream: #f4ece0;
+  --cream-bright: #faf4ea;
+  --beige: #e9dcc9;
+  --beige-deep: #dccab1;
+  --charcoal: #231c18;
+  --charcoal-elevated: #2e241f;
+  --charcoal-soft: #3a2d26;
+  --espresso: #594336;
 
   /* Harmonious Earthy Accents */
-  --olive: #4a5d23;
-  --moss: #667b3c;
-  --olive-soft: rgba(74, 93, 35, 0.12);
-  --brass: #b89446;
-  --brass-bright: #cfa958;
-  --brass-soft: rgba(184, 148, 70, 0.15);
-  --burgundy: #6b2737;
-  --plum: #5b3248;
-  --burgundy-soft: rgba(107, 39, 55, 0.14);
+  --olive: #526534;
+  --moss: #6d8147;
+  --olive-soft: rgba(82, 101, 52, 0.13);
+  --brass: #c29b4b;
+  --brass-bright: #d8b263;
+  --brass-soft: rgba(194, 155, 75, 0.16);
+  --burgundy: #7a363c;
+  --plum: #693b49;
+  --terracotta: #9c4a35;
+  --burgundy-soft: rgba(122, 54, 60, 0.14);
 
-  /* Ink & Borders (Light Context Defaults) */
-  --ink-dark: #1c1917;
-  --ink-dark-muted: #57534e;
-  --ink-light: #f5efe6;
-  --ink-light-muted: #bfb5a6;
+  /* Ink & Borders */
+  --ink-dark: #2c221e;
+  --ink-dark-muted: #665449;
+  --ink-light: #f4ece0;
+  --ink-light-muted: #cbbba6;
 
-  --border-light: rgba(28, 25, 23, 0.14);
-  --border-light-strong: rgba(28, 25, 23, 0.28);
-  --border-dark: rgba(245, 239, 230, 0.14);
-  --border-dark-strong: rgba(245, 239, 230, 0.26);
+  --border-light: rgba(74, 55, 45, 0.18);
+  --border-light-strong: rgba(74, 55, 45, 0.34);
+  --border-dark: rgba(244, 236, 224, 0.15);
+  --border-dark-strong: rgba(244, 236, 224, 0.28);
+
+  --shadow-earth: rgba(89, 67, 54, 0.26);
+  --shadow-earth-strong: rgba(74, 55, 45, 0.36);
 
   /* Status */
-  --status-active: #5a7d32;
-  --status-dev: #b89446;
-  --status-exp: #8b4a5e;
+  --status-active: #64823a;
+  --status-dev: #c29b4b;
+  --status-exp: #9c4a35;
 
   /* Typography */
   --font-serif: 'Instrument Serif', Georgia, serif;
@@ -45,12 +49,12 @@
   /* Layout */
   --container-max: 1160px;
   --nav-height: 68px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
+  --radius-sm: 5px;
+  --radius-md: 9px;
   --radius-lg: 14px;
 
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-fast: 170ms var(--ease-out);
+  --transition-fast: 180ms var(--ease-out);
   --transition-base: 320ms var(--ease-out);
 }
