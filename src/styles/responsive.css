@@ -1,5 +1,10 @@
 @media (max-width: 1024px) {
-  .projects-grid {
+  .projects-grid,
+  .achievements-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sticker-gallery__grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -42,8 +47,25 @@
     padding-bottom: 56px;
   }
 
-  .projects-grid {
+  .projects-grid,
+  .achievements-grid,
+  .sticker-gallery__grid {
     grid-template-columns: 1fr;
+  }
+
+  .tech-popover {
+    left: 0;
+    transform: translateX(0) translateY(4px);
+  }
+
+  .tech-popover::after {
+    left: 24px;
+    transform: none;
+  }
+
+  .tech-tile:hover .tech-popover,
+  .tech-tile:focus-visible .tech-popover {
+    transform: translateX(0) translateY(0);
   }
 
   .hero-banner-img {

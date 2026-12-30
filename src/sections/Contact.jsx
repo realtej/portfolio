@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { DownloadIcon, MailIcon } from '../components/Icons';
 import { SectionHeading } from '../components/SectionHeading';
 import { SocialLinks } from '../components/SocialLinks';
+import { StickerGallery } from './StickerGallery';
 
 const CONTACT_EMAIL = 'sarthakbhujbal@gmail.com';
 
@@ -36,7 +37,7 @@ export function Contact() {
     <section id="contact" className="section" aria-label="Contact">
       <div className="container">
         <SectionHeading
-          index="07 // CONTACT"
+          index="08 // CONTACT"
           title="Connect &amp; Collaborate"
           subtitle="Reach out for project discussions, internships, or technical conversations."
         />
@@ -147,19 +148,7 @@ export function Contact() {
           </form>
         </div>
 
-        <div className="sticker-strip" aria-label="Sticker Archive Accent">
-          <div>
-            <p className="eyebrow">Sticker Archive</p>
-            <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', marginTop: '4px' }}>
-              Carried over from my GitHub profile identity.
-            </p>
-          </div>
-          <img
-            src="/stickers/sticker-deck.svg"
-            alt="REALTEJ sticker deck"
-            className="sticker-strip__img"
-          />
-        </div>
+        <StickerGallery />
       </div>
     </section>
   );

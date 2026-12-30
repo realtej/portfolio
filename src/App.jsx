@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { About } from './sections/About';
+import { Achievements } from './sections/Achievements';
 import { Contact } from './sections/Contact';
 import { Home } from './sections/Home';
 import { Journey } from './sections/Journey';
@@ -9,7 +10,16 @@ import { Projects } from './sections/Projects';
 import { Stack } from './sections/Stack';
 import { WorkLog } from './sections/WorkLog';
 
-const SECTION_IDS = ['home', 'about', 'projects', 'stack', 'journey', 'worklog', 'contact'];
+const SECTION_IDS = [
+  'home',
+  'about',
+  'projects',
+  'stack',
+  'achievements',
+  'journey',
+  'worklog',
+  'contact',
+];
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('home');
@@ -41,6 +51,7 @@ export default function App() {
         <About />
         <Projects />
         <Stack />
+        <Achievements />
         <Journey />
         <WorkLog />
         <Contact />

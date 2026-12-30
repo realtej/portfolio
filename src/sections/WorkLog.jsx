@@ -14,7 +14,7 @@ export function WorkLog() {
     <section id="worklog" className="section" aria-label="WorkLog">
       <div className="container">
         <SectionHeading
-          index="06 // WORKLOG"
+          index="07 // WORKLOG"
           title="Development Journal"
           subtitle="Notes, architecture decisions, and experiments maintained in structured data."
         />

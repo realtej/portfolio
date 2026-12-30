@@ -6,9 +6,10 @@ const NAV_ITEMS = [
   { id: 'about', num: '02', label: 'About' },
   { id: 'projects', num: '03', label: 'Projects' },
   { id: 'stack', num: '04', label: 'Stack' },
-  { id: 'journey', num: '05', label: 'Journey' },
-  { id: 'worklog', num: '06', label: 'WorkLog' },
-  { id: 'contact', num: '07', label: 'Contact' },
+  { id: 'achievements', num: '05', label: 'Achievements' },
+  { id: 'journey', num: '06', label: 'Journey' },
+  { id: 'worklog', num: '07', label: 'WorkLog' },
+  { id: 'contact', num: '08', label: 'Contact' },
 ];
 
 export function Navbar({ activeSection }) {
