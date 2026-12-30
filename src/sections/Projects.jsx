@@ -60,8 +60,8 @@ export function Projects() {
         />
 
         <div className="projects-grid">
-          {PROJECTS.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+          {PROJECTS.map((project, index) => (
+            <ProjectCard key={project.id} project={project} index={index} />
           ))}
         </div>
 

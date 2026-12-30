@@ -81,9 +81,17 @@ export function Stack() {
           </div>
 
           <div className="stack-bento">
-            {STACK_CATEGORIES.map((category) => (
-              <article key={category.id} className="stack-card">
-                <h3 className="stack-card__title">{category.title}</h3>
+            {STACK_CATEGORIES.map((category, idx) => (
+              <article
+                key={category.id}
+                className={`stack-card ${idx % 2 === 0 ? 'tilt-left' : 'tilt-right'}`}
+              >
+                <div className="stack-card__bar">
+                  <h3 className="stack-card__title">{category.title}</h3>
+                  <span className="mono" style={{ fontSize: '0.68rem', opacity: 0.8 }}>
+                    {category.items.length} TOOLS
+                  </span>
+                </div>
                 <div className="tech-logo-grid">
                   {category.items.map((item) => (
                     <TechLogoTile key={`${category.id}-${item.name}`} item={item} />

@@ -4,22 +4,24 @@ import { ArrowUpRightIcon, GithubIcon } from './Icons';
 const TABS = [
   { key: 'overview', label: 'Overview' },
   { key: 'architecture', label: 'Architecture' },
+  { key: 'console', label: 'Console' },
   { key: 'features', label: 'Features' },
 ];
 
-export function ProjectCard({ project }) {
+export function ProjectCard({ project, index = 0 }) {
   const [activeTab, setActiveTab] = useState('overview');
+  const tiltClass = index % 2 === 0 ? 'tilt-left' : 'tilt-right';
 
   return (
-    <article className="project-window">
+    <article className={`project-window ${tiltClass}`}>
       <div className="window-chrome">
         <div className="window-chrome__dots" aria-hidden="true">
           <span className="window-dot window-dot--red" />
           <span className="window-dot window-dot--amber" />
-          <span className="window-dot window-dot--muted" />
+          <span className="window-dot window-dot--olive" />
         </div>
         <span className="window-chrome__title">{project.fileName}</span>
-        <span className="tag tag--accent">{project.status}</span>
+        <span className="tag tag--brass">[ {project.status} ]</span>
       </div>
 
       <div className="project-window__tabs" role="tablist" aria-label={`${project.name} views`}>
@@ -45,7 +47,7 @@ export function ProjectCard({ project }) {
               {project.name}
             </h3>
           </div>
-          <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+          <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--brass-bright)' }}>
             {project.code}
           </span>
         </div>
@@ -65,11 +67,21 @@ export function ProjectCard({ project }) {
 
         {activeTab === 'architecture' && (
           <div className="arch-snippet">
-            {project.architecture.map((line, index) => (
-              <div key={index} className="code-line">
-                <span className="code-line__num">{index + 1}</span>
+            {project.architecture.map((line, lineIdx) => (
+              <div key={lineIdx} className="code-line">
+                <span className="code-line__num">{lineIdx + 1}</span>
                 <code className="code-line__text">{line}</code>
               </div>
+            ))}
+          </div>
+        )}
+
+        {activeTab === 'console' && (
+          <div className="crt-screen" aria-label={`${project.name} console output`}>
+            {project.consoleOutput.map((line, lineIdx) => (
+              <p key={lineIdx} className="crt-line">
+                {line}
+              </p>
             ))}
           </div>
         )}
@@ -84,7 +96,7 @@ export function ProjectCard({ project }) {
       </div>
 
       <div className="project-card__footer">
-        <span className="mono" style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+        <span className="mono" style={{ fontSize: '0.74rem', color: 'var(--ink-light-muted)' }}>
           {project.repoUrl ? 'Public Repository' : 'Private Repo · Active Build'}
         </span>
 
