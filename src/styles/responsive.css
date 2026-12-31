@@ -25,14 +25,19 @@
     justify-content: center;
   }
 
-  .hero-grid,
-  .about-editorial-grid,
+  .hero-exe-grid,
+  .about-retro-grid,
+  .about-process-row,
   .projects-grid,
   .contact-grid,
   .stack-bento,
   .oss-repos,
   .file-explorer {
     grid-template-columns: 1fr;
+  }
+
+  .hero-status-box {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .file-explorer__sidebar {
@@ -62,6 +67,14 @@
   .section--hero {
     padding-top: 24px;
     padding-bottom: 56px;
+  }
+
+  .hero-status-box {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-exe-window {
+    padding: 20px;
   }
 
   .tech-popover {

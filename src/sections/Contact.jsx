@@ -36,8 +36,8 @@ export function Contact() {
     <section id="contact" className="section" aria-label="Contact">
       <div className="container">
         <SectionHeading
-          index="08 // CONTACT"
-          title="Connect &amp; Collaborate"
+          index="CONNECT"
+          title="CONTACT.EXE"
           subtitle="Reach out for project discussions, internships, or technical conversations."
         />
 

@@ -52,9 +52,9 @@ export function Stack() {
         <div className="stack-asymmetric">
           <div className="stack-aside">
             <SectionHeading
-              index="04 // STACK"
-              title="Tools, Languages &amp; Explorations"
-              subtitle="Hover or focus any logo to inspect its role and how I use it today."
+              index="TECHNICAL PANELS"
+              title="SKILLS.EXE"
+              subtitle="Technologies I am learning and using inside real projects. Hover or focus any logo to inspect its role."
             />
 
             <div className="stack-legend" aria-label="Proficiency Legend">

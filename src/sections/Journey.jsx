@@ -6,8 +6,8 @@ export function Journey() {
     <section id="journey" className="section" aria-label="Journey">
       <div className="container">
         <SectionHeading
-          index="06 // JOURNEY"
-          title="Education &amp; Engineering Timeline"
+          index="TIMELINE"
+          title="JOURNEY.EXE"
           subtitle="Academic foundation, project milestones, and ongoing growth."
         />
 

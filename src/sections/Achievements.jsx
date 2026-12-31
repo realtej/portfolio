@@ -16,9 +16,9 @@ export function Achievements() {
     <section id="achievements" className="section" aria-label="Achievements and Certificates">
       <div className="container">
         <SectionHeading
-          index="05 // ACHIEVEMENTS"
-          title="Achievements &amp; Certificates"
-          subtitle="Verified credentials, academic milestones, and a structured vault for upcoming certifications."
+          index="CERTIFICATES &amp; MILESTONES"
+          title="ACHIEVEMENTS.EXE"
+          subtitle="Verified credentials and academic milestones."
         />
 
         <div className="worklog-filters" role="group" aria-label="Filter achievements by category">

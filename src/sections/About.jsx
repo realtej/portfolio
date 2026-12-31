@@ -1,44 +1,19 @@
-import { useState } from 'react';
 import { DesktopWindow } from '../components/DesktopWindow';
 import { SectionHeading } from '../components/SectionHeading';
 
-const SNIPPET_TABS = {
-  philosophy: {
-    fileName: 'philosophy.js',
-    lines: [
-      'export const mindset = {',
-      '  approach: "systems-first",',
-      '  habit: "What if I built that myself?",',
-      '  principles: [',
-      '    "Understand how layers connect end-to-end",',
-      '    "Build real projects to test every concept",',
-      '    "Break things, fix them, document why",',
-      '  ],',
-      '  motto: "Always curious. Always building.",',
-      '};',
-    ],
-  },
-  interests: {
-    fileName: 'beyond-code.json',
-    lines: [
-      '{',
-      '  "education": "JSPM Jayawantrao Sawant Polytechnic",',
-      '  "program": "Diploma in Computer Engineering (2024–2027)",',
-      '  "creative": [',
-      '    "Photography & Filmmaking",',
-      '    "Movies & Visual Storytelling",',
-      '    "Game Development & 3D Design"',
-      '  ],',
-      '  "focus": "Intersection of engineering & creativity"',
-      '}',
-    ],
-  },
-};
+const INTEREST_TAGS = [
+  'FULL STACK',
+  'ANDROID',
+  'AI / ML',
+  'COMPUTER VISION',
+  'IOT',
+  'WEARABLES',
+];
 
 const PROCESS_STEPS = [
   'IDEA',
   'ARCHITECTURE',
-  'LEARN REQUIRED TECH',
+  'LEARN REQUIRED TECHNOLOGY',
   'BUILD',
   'DEBUG',
   'INTEGRATE',
@@ -46,111 +21,105 @@ const PROCESS_STEPS = [
 ];
 
 export function About() {
-  const [activeTab, setActiveTab] = useState('philosophy');
-  const [copied, setCopied] = useState(false);
-
-  const currentSnippet = SNIPPET_TABS[activeTab];
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(currentSnippet.lines.join('\n'));
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      setCopied(false);
-    }
-  };
-
   return (
     <section id="about" className="section" aria-label="About">
       <div className="container">
         <SectionHeading
-          index="02 // ABOUT.EXE"
-          title="Systems thinking over collecting buzzwords"
-          subtitle="Drag window titlebars to arrange your desktop, or minimize/expand panels."
+          index="USER ARCHIVE"
+          title="ABOUT.EXE"
+          subtitle="Personal profile record - loaded from local disk."
         />
 
-        <div className="about-editorial-grid">
-          <div className="about-prose-col">
-            <DesktopWindow title="ABOUT_ME.TXT" badge="ARCHIVE" tilt="tilt-left">
-              <div className="tactile-window__body">
-                <blockquote className="editorial-quote">
-                  “What if I built that myself?”
-                </blockquote>
-                <div className="about-prose">
-                  <p>
-                    Hey! I&apos;m <strong>Sarthak Bhujbal</strong> (<code>@realtej</code>), a
-                    Computer Engineering student at{' '}
-                    <strong>JSPM&apos;s Jayawantrao Sawant Polytechnic</strong> (2024–2027), based
-                    in Pune, India.
-                  </p>
-                  <p>
-                    That single question pulls me across the stack—from writing backend APIs in
-                    Spring Boot and designing React interfaces to experimenting with local AI,
-                    automation, and connected IoT hardware.
-                  </p>
-                  <p>
-                    I don&apos;t want to just collect a checklist of technologies. I want to
-                    understand how they connect, how systems work together, and how a simple idea
-                    can turn into a meaningful product.
-                  </p>
+        <div className="about-retro-grid">
+          <DesktopWindow title="ABOUT_ME.TXT" badge="•••" tilt="tilt-left">
+            <div className="about-txt-body">
+              <p>
+                I&apos;m <strong>Sarthak Bhujbal</strong> (<code>@realtej</code>), an aspiring Full
+                Stack Developer and Computer Engineering student at{' '}
+                <strong>JSPM&apos;s Jayawantrao Sawant Polytechnic</strong> (2024–2027), based in
+                Pune, India.
+              </p>
+              <p>
+                I&apos;m currently learning and building across multiple areas of software
+                engineering, including Java, Python, Kotlin, C/C++, web development, Spring Boot
+                backends, Android, databases, machine learning, computer vision, and IoT systems.
+              </p>
+              <p>
+                Rather than learning technologies in isolation, I prefer to understand how they
+                work together. My projects often connect multiple layers — from hardware and
+                sensors to APIs, backend services, databases, AI models, and mobile applications.
+              </p>
+              <p>
+                Some of the systems I&apos;m actively building include <strong>CartVia</strong>, a
+                smart IoT grocery trolley ecosystem combining Android, Spring Boot, MySQL, and
+                connected hardware; and <strong>T.H.E.I.A</strong>, a Windows-first personal AI
+                desktop assistant.
+              </p>
+              <p>
+                I&apos;m still learning, experimenting, and improving every day. My goal isn&apos;t
+                simply to collect technologies, but to become capable of taking an idea from concept
+                and architecture through implementation, debugging, integration, and deployment.
+              </p>
+            </div>
+          </DesktopWindow>
+
+          <div className="about-side-stack">
+            <DesktopWindow title="USER PROFILE" badge="•••" tilt="tilt-right">
+              <div className="user-profile-body">
+                <div className="user-profile-row">
+                  <span className="user-profile-key">NAME:</span>
+                  <span className="user-profile-val">SARTHAK BHUJBAL</span>
+                </div>
+                <div className="user-profile-row">
+                  <span className="user-profile-key">ROLE:</span>
+                  <span className="user-profile-val">ASPIRING DEVELOPER</span>
+                </div>
+                <div className="user-profile-row">
+                  <span className="user-profile-key">MODE:</span>
+                  <span className="user-profile-val">LEARNING</span>
+                </div>
+                <div className="user-profile-row">
+                  <span className="user-profile-key">STATUS:</span>
+                  <span className="user-profile-val">BUILDING</span>
+                </div>
+
+                <div className="user-profile-interests">
+                  <span className="user-profile-key" style={{ display: 'block', marginBottom: '8px' }}>
+                    INTERESTS:
+                  </span>
+                  <div className="interest-tags">
+                    {INTEREST_TAGS.map((tag) => (
+                      <span key={tag} className="interest-tag">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             </DesktopWindow>
-          </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
-            <div className="code-window tilt-right" aria-label="Developer Config Snippet">
-              <div className="window-chrome">
-                <div className="window-chrome__dots" aria-hidden="true">
-                  <span className="window-dot window-dot--red" />
-                  <span className="window-dot window-dot--amber" />
-                  <span className="window-dot window-dot--olive" />
-                </div>
-
-                <div className="window-tabs" role="tablist" aria-label="Snippet files">
-                  {Object.entries(SNIPPET_TABS).map(([key, tab]) => (
-                    <button
-                      key={key}
-                      type="button"
-                      role="tab"
-                      aria-selected={activeTab === key}
-                      className={`window-tab ${activeTab === key ? 'window-tab--active' : ''}`}
-                      onClick={() => {
-                        setActiveTab(key);
-                        setCopied(false);
-                      }}
-                    >
-                      {tab.fileName}
-                    </button>
-                  ))}
-                </div>
-
-                <button
-                  type="button"
-                  className="window-copy-btn"
-                  onClick={handleCopy}
-                  aria-label="Copy snippet"
-                >
-                  {copied ? 'Copied' : 'Copy'}
-                </button>
+            <div className="crt-status-box" aria-label="Profile Status">
+              <div className="crt-status-box__bar">
+                <span>STATUS</span>
+                <span className="crt-status-dot" aria-hidden="true" />
               </div>
-
-              <div className="code-window__body">
-                {currentSnippet.lines.map((line, index) => (
-                  <div key={index} className="code-line">
-                    <span className="code-line__num">{index + 1}</span>
-                    <code className="code-line__text">{line}</code>
-                  </div>
-                ))}
+              <div className="crt-screen">
+                <p className="crt-line">&gt; PROFILE LOADED</p>
+                <p className="crt-line">&gt; MODE: LEARNING</p>
+                <p className="crt-line">&gt; BUILDING SYSTEMS</p>
               </div>
             </div>
+          </div>
+        </div>
 
-            <DesktopWindow title="BUILD_PROCESS.EXE" badge="FLOW" tilt="tilt-left">
-              <div className="process-flow">
+        <div className="about-process-row">
+          <DesktopWindow title="BUILD_LOG.EXE" badge="•••" tilt="tilt-left">
+            <div className="process-panel-wrap">
+              <p className="process-heading">◆ MY PROCESS</p>
+              <div className="process-flow-centered">
                 {PROCESS_STEPS.map((step, idx) => (
-                  <div key={step} className="process-flow__item">
-                    <span className="process-flow__step">{step}</span>
+                  <div key={step} className="process-flow__item-centered">
+                    <span className="process-flow__step-text">{step}</span>
                     {idx < PROCESS_STEPS.length - 1 && (
                       <span className="process-flow__arrow" aria-hidden="true">
                         ↓
@@ -158,6 +127,23 @@ export function About() {
                     )}
                   </div>
                 ))}
+              </div>
+            </div>
+          </DesktopWindow>
+
+          <div className="about-notes-col">
+            <div className="crt-quote-banner tilt-right">
+              <p className="crt-quote-banner__text">
+                “I LEARN TECHNOLOGIES BY BUILDING SYSTEMS WITH THEM.”
+              </p>
+            </div>
+
+            <DesktopWindow title="NOTE.TXT" badge="•••" tilt="tilt-left">
+              <div className="note-txt-body">
+                <p>
+                  I&apos;m not trying to collect technologies. I&apos;m learning how to use them
+                  together to turn ideas into working systems.
+                </p>
               </div>
             </DesktopWindow>
           </div>

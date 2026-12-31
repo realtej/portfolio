@@ -56,9 +56,9 @@ export function Projects() {
     <section id="projects" className="section" aria-label="Projects">
       <div className="container">
         <SectionHeading
-          index="03 // PROJECTS"
-          title="Selected Builds &amp; Active Systems"
-          subtitle="Projects I am actively designing, building, and experimenting with—documented honestly without inflated claims."
+          index="ACTIVE SYSTEMS"
+          title="PROJECTS.EXE"
+          subtitle="Systems I am actively designing, building, and experimenting with."
         />
 
         <div className="projects-grid">

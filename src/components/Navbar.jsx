@@ -24,8 +24,7 @@ export function Navbar({ activeSection, theme, onToggleTheme }) {
       <nav className="navbar" aria-label="Primary Navigation">
         <div className="container navbar__inner">
           <a href="#home" className="navbar__brand">
-            <span className="navbar__brand-dot" aria-hidden="true" />
-            <span>REALTEJ</span>
+            <span>REALTEJ.EXE</span>
           </a>
 
           <ul className="navbar__links">

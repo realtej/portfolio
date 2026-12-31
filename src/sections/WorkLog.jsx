@@ -16,8 +16,8 @@ export function WorkLog() {
         <div className="worklog-asymmetric">
           <div className="worklog-rail">
             <SectionHeading
-              index="07 // WORKLOG"
-              title="Development Journal"
+              index="DEV JOURNAL"
+              title="WORKLOG.EXE"
               subtitle="Notes, architecture decisions, and experiments maintained in structured data."
             />
 
