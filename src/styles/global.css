@@ -22,13 +22,19 @@ body {
   position: relative;
   background-color: var(--bg-main);
   background-image:
+    radial-gradient(ellipse 75% 48% at 50% 14%, var(--lamp-glow), transparent 72%),
     linear-gradient(90deg, var(--bg-weave) 50%, transparent 50%),
     linear-gradient(var(--bg-weave) 50%, transparent 50%);
-  background-size: 40px 40px;
+  background-size: 100% 100%, 76px 76px, 76px 76px;
+  background-attachment: fixed, scroll, scroll;
   color: var(--text-primary);
   min-height: 100vh;
   overflow-x: hidden;
   transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+main {
+  padding-top: var(--nav-height);
 }
 
 /* Subtle Paper Grain Overlay */
@@ -292,13 +298,15 @@ button {
 
 /* Navbar */
 .navbar {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 50;
   height: var(--nav-height);
   background-color: var(--bg-nav);
   backdrop-filter: blur(10px);
-  border-bottom: 1.5px solid var(--border-subtle);
+  border-bottom: 1.5px solid var(--border-main);
 }
 
 .navbar__inner {
