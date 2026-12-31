@@ -9,6 +9,7 @@ import { Achievements } from './sections/Achievements';
 import { Contact } from './sections/Contact';
 import { Home } from './sections/Home';
 import { Journey } from './sections/Journey';
+import { PixelQuest } from './sections/PixelQuest';
 import { Projects } from './sections/Projects';
 import { Stack } from './sections/Stack';
 import { WorkLog } from './sections/WorkLog';
@@ -22,6 +23,7 @@ const SECTION_IDS = [
   'journey',
   'worklog',
   'contact',
+  'pixel-quest',
 ];
 
 export default function App() {
@@ -92,18 +94,20 @@ export default function App() {
         <Home />
         <MarqueeBanner />
         <About />
-        <SectionDivider marker="0x03 // SELECTED SYSTEMS" />
+        <SectionDivider />
         <Projects />
-        <SectionDivider marker="0x04 // TOOLKIT & CRAFT" />
+        <SectionDivider />
         <Stack />
-        <SectionDivider marker="0x05 // CREDENTIALS" />
+        <SectionDivider />
         <Achievements />
-        <SectionDivider marker="0x06 // TIMELINE" />
+        <SectionDivider />
         <Journey />
-        <SectionDivider marker="0x07 // DEV JOURNAL" />
+        <SectionDivider />
         <WorkLog />
-        <SectionDivider marker="0x08 // CONNECT" />
+        <SectionDivider />
         <Contact />
+        <SectionDivider />
+        <PixelQuest />
       </main>
       <Footer />
     </>

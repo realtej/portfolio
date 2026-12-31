@@ -654,18 +654,11 @@ button {
   border-bottom: 1.5px solid var(--border-subtle);
 }
 
-.section-divider__node {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 14px;
+.section-divider__stars {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  color: var(--text-primary);
-  background-color: var(--bg-card);
-  border: 1.5px solid var(--border-main);
-  border-radius: 999px;
+  font-size: 0.78rem;
+  letter-spacing: 0.25em;
+  color: var(--burgundy);
 }
 
 /* Window Chrome (Terminal, Code Snippet, Project Windows) */
@@ -2093,6 +2086,69 @@ button {
 .mini-widget__val {
   color: var(--text-primary);
   font-weight: 600;
+}
+
+/* Pixel Quest End Section */
+.pixel-quest-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+  padding: 22px;
+  align-items: center;
+}
+
+.pixel-quest-art-wrap {
+  border: 2px solid var(--border-main);
+  background-color: var(--term-bg);
+  overflow: hidden;
+}
+
+.pixel-quest-art {
+  width: 100%;
+  max-height: 540px;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.pixel-quest-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pixel-quest-card {
+  padding: 18px;
+  background-color: var(--bg-tint);
+  border: 1.5px solid var(--border-main);
+}
+
+.quest-checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quest-checklist__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.quest-check {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--term-bg);
+  color: var(--crt-green);
+  border: 1.5px solid var(--border-main);
+  font-size: 0.74rem;
 }
 
 /* Footer */

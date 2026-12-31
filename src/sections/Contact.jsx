@@ -129,17 +129,6 @@ export function Contact() {
               />
             </div>
 
-            <div className="form-note">
-              No third-party form backend is configured yet. Submitting opens your default email
-              client with a pre-filled draft to <code>{CONTACT_EMAIL}</code>.
-            </div>
-
-            {draftPrepared && (
-              <p className="mono" style={{ fontSize: '0.8rem', color: 'var(--status-active)' }}>
-                Email draft opened in your mail client.
-              </p>
-            )}
-
             <button type="submit" className="btn btn--primary" style={{ alignSelf: 'flex-start' }}>
               <MailIcon size={15} />
               <span>Compose Email Draft</span>

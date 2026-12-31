@@ -32,7 +32,8 @@
   .contact-grid,
   .stack-bento,
   .oss-repos,
-  .file-explorer {
+  .file-explorer,
+  .pixel-quest-layout {
     grid-template-columns: 1fr;
   }
 
