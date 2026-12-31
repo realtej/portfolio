@@ -30,9 +30,9 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('realtej-theme') || 'light';
+      return localStorage.getItem('realtej-theme') || 'dark';
     } catch {
-      return 'light';
+      return 'dark';
     }
   });
 

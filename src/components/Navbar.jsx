@@ -48,11 +48,11 @@ export function Navbar({ activeSection, theme, onToggleTheme }) {
               type="button"
               className="theme-toggle"
               onClick={onToggleTheme}
-              aria-label={`Switch to ${theme === 'light' ? 'dark' : 'cozy light'} theme`}
-              title={`Switch to ${theme === 'light' ? 'Dark Studio' : 'Cozy Light'} theme`}
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+              title={`Switch to ${theme === 'dark' ? 'Light Mode' : 'Dark Mode'}`}
             >
               <span className="theme-toggle__dot" aria-hidden="true" />
-              <span>{theme === 'light' ? 'Dark' : 'Cozy'}</span>
+              <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
             </button>
 
             <button
