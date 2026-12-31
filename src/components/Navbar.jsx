@@ -2,14 +2,14 @@ import { useState } from 'react';
 import { CloseIcon, MenuIcon } from './Icons';
 
 const NAV_ITEMS = [
-  { id: 'home', num: '01', label: 'Home' },
-  { id: 'about', num: '02', label: 'About' },
-  { id: 'projects', num: '03', label: 'Projects' },
-  { id: 'stack', num: '04', label: 'Stack' },
-  { id: 'achievements', num: '05', label: 'Achievements' },
-  { id: 'journey', num: '06', label: 'Journey' },
-  { id: 'worklog', num: '07', label: 'WorkLog' },
-  { id: 'contact', num: '08', label: 'Contact' },
+  { id: 'home', icon: '⌂', label: 'HOME' },
+  { id: 'about', icon: '▣', label: 'ABOUT' },
+  { id: 'projects', icon: '◆', label: 'PROJECTS' },
+  { id: 'stack', icon: '⚡', label: 'STACK' },
+  { id: 'achievements', icon: '★', label: 'ACHIEVEMENTS' },
+  { id: 'journey', icon: '◈', label: 'JOURNEY' },
+  { id: 'worklog', icon: '▤', label: 'WORK LOG' },
+  { id: 'contact', icon: '◇', label: 'CONTACT' },
 ];
 
 export function Navbar({ activeSection, theme, onToggleTheme }) {
@@ -36,7 +36,7 @@ export function Navbar({ activeSection, theme, onToggleTheme }) {
                     activeSection === item.id ? 'navbar__link--active' : ''
                   }`}
                 >
-                  <span className="navbar__link-num">{item.num}</span>
+                  <span className="navbar__link-num" aria-hidden="true">{item.icon}</span>
                   <span>{item.label}</span>
                 </a>
               </li>
@@ -80,7 +80,7 @@ export function Navbar({ activeSection, theme, onToggleTheme }) {
                 className="mobile-drawer__link"
                 onClick={handleLinkClick}
               >
-                <span className="navbar__link-num">{item.num}</span>
+                <span className="navbar__link-num" aria-hidden="true">{item.icon}</span>
                 <span>{item.label}</span>
               </a>
             </li>

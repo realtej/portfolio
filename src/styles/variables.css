@@ -1,45 +1,45 @@
 :root,
 [data-theme='light'] {
-  /* Cute & Cozy Lamplight Surfaces */
-  --bg-main: #fbf3e4;
-  --bg-card: #fffaf0;
-  --bg-card-alt: #f5e8d3;
-  --bg-tint: #f8eedc;
-  --bg-nav: rgba(255, 250, 240, 0.94);
-  --bg-weave: rgba(226, 203, 173, 0.34);
-  --lamp-glow: rgba(255, 202, 122, 0.32);
+  /* Exact Retro-OS Pink & Wine-Burgundy Palette */
+  --bg-main: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-alt: #fdf2f8;
+  --bg-tint: #fce7f3;
+  --bg-nav: #ffffff;
+  --bg-weave: rgba(251, 207, 232, 0.55);
+  --lamp-glow: rgba(251, 207, 232, 0.12);
 
-  --text-primary: #3b2824;
-  --text-muted: #755b53;
-  --text-inverse: #fffaf0;
+  --text-primary: #3b0a18;
+  --text-muted: #7a3e4e;
+  --text-inverse: #ffffff;
 
-  --border-main: #5e3836;
-  --border-subtle: rgba(94, 56, 54, 0.24);
-  --shadow-offset: rgba(94, 56, 54, 0.85);
+  --border-main: #5e0b22;
+  --border-subtle: rgba(94, 11, 34, 0.25);
+  --shadow-offset: #5e0b22;
 
-  /* Cute Cozy Earthy Accents */
-  --olive: #687d45;
-  --moss: #7f9658;
-  --olive-soft: rgba(104, 125, 69, 0.14);
-  --brass: #e0b052;
-  --brass-bright: #f2c76b;
-  --brass-soft: rgba(224, 176, 82, 0.22);
-  --burgundy: #8c3b4a;
-  --plum: #a34c5c;
-  --terracotta: #b8634d;
-  --burgundy-soft: rgba(140, 59, 74, 0.12);
+  /* Exact Accents */
+  --olive: #f43f5e;
+  --moss: #e11d48;
+  --olive-soft: rgba(244, 63, 94, 0.12);
+  --brass: #facc15;
+  --brass-bright: #fde047;
+  --brass-soft: rgba(250, 204, 21, 0.22);
+  --burgundy: #6d132f;
+  --plum: #881337;
+  --terracotta: #f43f5e;
+  --burgundy-soft: rgba(109, 19, 47, 0.1);
 
   /* Retro Terminal / CRT Surfaces */
-  --term-bg: #1c1915;
-  --term-elevated: #28221d;
-  --term-text: #fbf3e4;
-  --term-muted: #d9c7b2;
-  --crt-green: #6ee787;
+  --term-bg: #0c120c;
+  --term-elevated: #141c14;
+  --term-text: #f8fafc;
+  --term-muted: #cbd5e1;
+  --crt-green: #4ade80;
 
   /* Status */
-  --status-active: #687d45;
-  --status-dev: #e0b052;
-  --status-exp: #b8634d;
+  --status-active: #4ade80;
+  --status-dev: #facc15;
+  --status-exp: #fb7185;
 
   /* Exact Fonts */
   --font-pixel: 'Jersey 10', 'Silkscreen', monospace;
@@ -57,42 +57,42 @@
 
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-fast: 160ms var(--ease-out);
-  --transition-base: 280ms var(--ease-out);
+  --transition-fast: 150ms var(--ease-out);
+  --transition-base: 260ms var(--ease-out);
 }
 
 [data-theme='dark'] {
-  /* Cozy Bedside-Lamp Dark Theme */
-  --bg-main: #1d1613;
-  --bg-card: #281f1b;
-  --bg-card-alt: #332722;
-  --bg-tint: #2e231e;
-  --bg-nav: rgba(29, 22, 19, 0.94);
-  --bg-weave: rgba(245, 226, 196, 0.045);
-  --lamp-glow: rgba(235, 168, 78, 0.16);
+  /* Dark Studio Theme */
+  --bg-main: #181014;
+  --bg-card: #22161b;
+  --bg-card-alt: #2b1c22;
+  --bg-tint: #281920;
+  --bg-nav: rgba(24, 16, 20, 0.96);
+  --bg-weave: rgba(244, 63, 94, 0.06);
+  --lamp-glow: rgba(244, 63, 94, 0.08);
 
-  --text-primary: #fbf3e4;
-  --text-muted: #d4c1ab;
-  --text-inverse: #1d1613;
+  --text-primary: #fdf2f8;
+  --text-muted: #d6b8c4;
+  --text-inverse: #181014;
 
-  --border-main: #8f5c52;
-  --border-subtle: rgba(251, 243, 228, 0.2);
-  --shadow-offset: #0f0b09;
+  --border-main: #9f1239;
+  --border-subtle: rgba(253, 242, 248, 0.2);
+  --shadow-offset: #090507;
 
-  --olive: #7e9654;
-  --moss: #93ab66;
-  --olive-soft: rgba(126, 150, 84, 0.2);
-  --brass: #e0b052;
-  --brass-bright: #f2c76b;
-  --brass-soft: rgba(224, 176, 82, 0.18);
-  --burgundy: #9e4757;
-  --plum: #b55869;
-  --terracotta: #c9725a;
-  --burgundy-soft: rgba(158, 71, 87, 0.22);
+  --olive: #fb7185;
+  --moss: #f43f5e;
+  --olive-soft: rgba(251, 113, 133, 0.18);
+  --brass: #facc15;
+  --brass-bright: #fde047;
+  --brass-soft: rgba(250, 204, 21, 0.18);
+  --burgundy: #881337;
+  --plum: #9f1239;
+  --terracotta: #fb7185;
+  --burgundy-soft: rgba(136, 19, 55, 0.25);
 
-  --term-bg: #14110e;
-  --term-elevated: #1e1915;
-  --term-text: #fbf3e4;
-  --term-muted: #d4c1ab;
-  --crt-green: #6ee787;
+  --term-bg: #0c120c;
+  --term-elevated: #141c14;
+  --term-text: #fdf2f8;
+  --term-muted: #d6b8c4;
+  --crt-green: #4ade80;
 }

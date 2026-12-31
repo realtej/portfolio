@@ -187,7 +187,7 @@ button {
   font-weight: 400;
   letter-spacing: 0.04em;
   line-height: 1;
-  color: var(--burgundy);
+  color: var(--terracotta);
 }
 
 .section-heading__badge {
@@ -588,7 +588,7 @@ button {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: var(--olive);
+  background-color: #f472b6;
   flex-shrink: 0;
 }
 
