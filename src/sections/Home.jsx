@@ -1,5 +1,5 @@
+import { useState } from 'react';
 import { HeroTerminal } from '../components/HeroTerminal';
-import { SocialLinks } from '../components/SocialLinks';
 
 const SYSTEM_STATUS = [
   { label: 'SYSTEM STATUS:', value: 'ONLINE' },
@@ -11,42 +11,50 @@ const SYSTEM_STATUS = [
 ];
 
 export function Home() {
+  const [showTerminal, setShowTerminal] = useState(false);
+
   return (
     <section id="home" className="section section--hero is-visible" aria-label="Home">
       <div className="container">
         <div className="hero-exe-window">
-          <div className="hero-exe-grid">
-            <div className="hero-exe-main">
-              <p className="hero-cmd-path">
-                C:\USERS\REALTEJ\PORTFOLIO\&gt; RUN REALTEJ.EXE
-              </p>
+          <div className="hero-exe-main">
+            <p className="hero-cmd-path">
+              C:\USERS\REALTEJ\PORTFOLIO\&gt; RUN REALTEJ.EXE
+            </p>
 
-              <h1 className="hero-exe-title">REALTEJ.EXE</h1>
-              <p className="hero-exe-subtitle">ASPIRING FULL STACK DEVELOPER</p>
+            <h1 className="hero-exe-title">REALTEJ.EXE</h1>
+            <p className="hero-exe-subtitle">ASPIRING FULL STACK DEVELOPER</p>
 
-              <p className="hero-exe-stack">
-                JAVA · KOTLIN · PYTHON · C++ · JAVASCRIPT
-              </p>
-              <p className="hero-exe-focus">
-                BUILDING SOFTWARE / AI / IOT / MOBILE SYSTEMS
-              </p>
+            <p className="hero-exe-stack">
+              JAVA · KOTLIN · PYTHON · C++ · JAVASCRIPT
+            </p>
+            <p className="hero-exe-focus">
+              BUILDING SOFTWARE / AI / IOT / MOBILE SYSTEMS
+            </p>
 
-              <div className="hero-actions">
-                <a href="#about" className="btn btn--primary">
-                  [ ENTER SYSTEM ]
-                </a>
-                <a href="#contact" className="btn">
-                  ◇ CONTACT
-                </a>
-              </div>
-
-              <SocialLinks />
+            <div className="hero-actions">
+              <a href="#about" className="btn btn--primary">
+                [ ENTER SYSTEM ]
+              </a>
+              <a href="#contact" className="btn">
+                ◇ CONTACT
+              </a>
+              <button
+                type="button"
+                className="btn"
+                onClick={() => setShowTerminal((prev) => !prev)}
+                aria-expanded={showTerminal}
+              >
+                {showTerminal ? '[ HIDE TERMINAL ]' : '>_ TERMINAL'}
+              </button>
             </div>
+          </div>
 
+          {showTerminal && (
             <div className="hero-exe-terminal">
               <HeroTerminal />
             </div>
-          </div>
+          )}
 
           <div className="hero-status-box" aria-label="System Status Grid">
             {SYSTEM_STATUS.map((item) => (

@@ -3,9 +3,9 @@ import { SectionHeading } from '../components/SectionHeading';
 import { STACK_CATEGORIES, STACK_LEVELS } from '../data/stack';
 
 const LEVEL_LABELS = {
-  active: 'Actively Using',
-  learning: 'Learning',
-  exploring: 'Experimenting With',
+  active: 'BUILDING WITH',
+  learning: 'CURRENTLY LEARNING',
+  exploring: 'EXPLORING',
 };
 
 function TechLogoTile({ item }) {
@@ -49,41 +49,46 @@ export function Stack() {
   return (
     <section id="stack" className="section" aria-label="Technology Stack">
       <div className="container">
-        <div className="stack-asymmetric">
-          <div className="stack-aside">
-            <SectionHeading
-              index="TECHNICAL PANELS"
-              title="SKILLS.EXE"
-              subtitle="Technologies I am learning and using inside real projects. Hover or focus any logo to inspect its role."
-            />
+        <SectionHeading
+          index="TECHNICAL PANELS"
+          title="SKILLS.EXE"
+          subtitle="Technologies I am learning and using inside real projects. Hover or focus any logo to inspect its role."
+        />
 
-            <div className="stack-legend" aria-label="Proficiency Legend">
-              {STACK_LEVELS.map((lvl) => (
-                <span key={lvl.key} className="tag tag--light">
-                  <span className={`stack-dot stack-dot--${lvl.key}`} aria-hidden="true" />
-                  <span>{lvl.label}</span>
-                </span>
-              ))}
-            </div>
+        <div className="stack-legend" aria-label="Proficiency Legend">
+          {STACK_LEVELS.map((lvl) => (
+            <span key={lvl.key} className="tag">
+              <span className={`stack-dot stack-dot--${lvl.key}`} aria-hidden="true" />
+              <span>{lvl.label}</span>
+            </span>
+          ))}
+        </div>
 
-            <div className="stack-botanical-note">
-              <p>
-                Grouped by domain—distinguishing daily tools from technologies I am actively
-                learning or experimenting with.
-              </p>
-            </div>
-          </div>
+        <div className="stack-bento">
+          {STACK_CATEGORIES.map((category, idx) => {
+            const hasActive = category.items.some((i) => i.level === 'active');
+            const hasLearning = category.items.some((i) => i.level === 'learning');
+            const badgeText = hasActive
+              ? 'BUILDING WITH'
+              : hasLearning
+                ? 'CURRENTLY LEARNING'
+                : 'EXPLORING';
 
-          <div className="stack-bento">
-            {STACK_CATEGORIES.map((category, idx) => (
+            return (
               <article
                 key={category.id}
                 className={`stack-card ${idx % 2 === 0 ? 'tilt-left' : 'tilt-right'}`}
               >
                 <div className="stack-card__bar">
                   <h3 className="stack-card__title">{category.title}</h3>
-                  <span className="mono" style={{ fontSize: '0.68rem', opacity: 0.8 }}>
-                    {category.items.length} TOOLS
+                  <span
+                    className={`stack-status-badge ${
+                      badgeText === 'CURRENTLY LEARNING'
+                        ? 'stack-status-badge--crt'
+                        : 'stack-status-badge--brass'
+                    }`}
+                  >
+                    {badgeText}
                   </span>
                 </div>
                 <div className="tech-logo-grid">
@@ -92,8 +97,8 @@ export function Stack() {
                   ))}
                 </div>
               </article>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </div>
     </section>

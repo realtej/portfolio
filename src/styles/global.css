@@ -1333,11 +1333,27 @@ button {
   align-items: center;
   justify-content: space-between;
   padding: 9px 14px;
-  background-color: var(--olive);
-  color: #faf4ea;
+  background-color: var(--burgundy);
+  color: #faf5ec;
   border-bottom: 1.5px solid var(--border-main);
-  border-top-left-radius: calc(var(--radius-md) - 2px);
-  border-top-right-radius: calc(var(--radius-md) - 2px);
+}
+
+.stack-status-badge {
+  padding: 3px 8px;
+  font-family: var(--font-pixel-sm);
+  font-size: 0.68rem;
+  font-weight: 700;
+  border: 1.5px solid var(--border-main);
+}
+
+.stack-status-badge--brass {
+  background-color: var(--brass);
+  color: #2c221e;
+}
+
+.stack-status-badge--crt {
+  background-color: var(--term-bg);
+  color: var(--crt-green);
 }
 
 .stack-card__title {
@@ -1863,9 +1879,10 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 9px 14px;
-  background-color: var(--border-main);
-  color: var(--text-inverse);
+  padding: 8px 14px;
+  background-color: var(--burgundy);
+  color: #faf5ec;
+  border-bottom: 1.5px solid var(--border-main);
   cursor: grab;
   user-select: none;
 }
