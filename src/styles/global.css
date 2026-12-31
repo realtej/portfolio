@@ -484,6 +484,7 @@ button {
 
 /* Hero Retro .EXE Window */
 .hero-exe-window {
+  position: relative;
   background-color: var(--bg-card);
   border: 2px solid var(--border-main);
   border-radius: var(--radius-sm);
@@ -492,6 +493,26 @@ button {
   display: flex;
   flex-direction: column;
   gap: 28px;
+}
+
+.hero-vine-left {
+  position: absolute;
+  top: -6px;
+  left: -10px;
+  width: 145px;
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.hero-vine-right {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  width: 240px;
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 5;
 }
 
 .hero-exe-grid {
@@ -584,11 +605,18 @@ button {
   color: var(--text-primary);
 }
 
+.section-divider__vine {
+  height: 36px;
+  width: auto;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+
 .hero-status-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #f472b6;
+  background-color: var(--olive);
   flex-shrink: 0;
 }
 
@@ -2153,10 +2181,27 @@ button {
 
 /* Footer */
 .footer {
+  position: relative;
   border-top: 1.5px solid var(--border-subtle);
-  padding: 36px 0;
+  padding: 28px 0 36px;
   background-color: var(--bg-card-alt);
   color: var(--text-primary);
+}
+
+.footer__foliage-wrap {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: -56px auto 16px;
+  padding: 0 28px;
+  pointer-events: none;
+}
+
+.footer__foliage {
+  width: 100%;
+  max-height: 68px;
+  object-fit: contain;
+  object-position: bottom center;
+  image-rendering: pixelated;
 }
 
 .footer__inner {

@@ -25,6 +25,11 @@
     justify-content: center;
   }
 
+  .hero-vine-left,
+  .hero-vine-right {
+    display: none;
+  }
+
   .hero-exe-grid,
   .about-retro-grid,
   .about-process-row,

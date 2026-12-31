@@ -3,6 +3,13 @@ const CURRENT_YEAR = new Date().getFullYear();
 export function Footer() {
   return (
     <footer className="footer">
+      <div className="footer__foliage-wrap" aria-hidden="true">
+        <img
+          src="/images/plants/ground-foliage.png"
+          alt=""
+          className="footer__foliage"
+        />
+      </div>
       <div className="container footer__inner">
         <div>
           <p className="mono" style={{ fontSize: '0.82rem', color: 'var(--text-primary)' }}>
