@@ -2,9 +2,18 @@ import { useEffect, useState } from 'react';
 import { SectionHeading } from '../components/SectionHeading';
 
 const ALPHABET_ROWS = [
-  ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
-  ['I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q'],
-  ['R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'],
+  {
+    lightsSrc: '/images/alphabet/lights-1.png',
+    letters: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
+  },
+  {
+    lightsSrc: '/images/alphabet/lights-2.png',
+    letters: ['I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q'],
+  },
+  {
+    lightsSrc: '/images/alphabet/lights-3.png',
+    letters: ['R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'],
+  },
 ];
 
 const BULB_COLORS = [
@@ -18,8 +27,6 @@ const BULB_COLORS = [
   '#60a5fa',
   '#f87171',
 ];
-
-const LETTER_TILTS = [-4, 3, -2, 4, -3, 2, -4, 3, -2];
 
 const WORD_PRESETS = {
   REALTEJ: ['R', 'E', 'A', 'L', 'T', 'E', 'J'],
@@ -75,7 +82,7 @@ export function AlphabetWall() {
         <SectionHeading
           index="SIGNAL WALL"
           title="SIGNAL_WALL.EXE"
-          subtitle="Vintage alphabet wall — watch the string lights spell out the signal or hover any bulb."
+          subtitle="Vintage alphabet wall — watch the string lights spell out the signal or hover any letter."
         />
 
         <div className="alphabet-wall-frame">
@@ -111,56 +118,47 @@ export function AlphabetWall() {
           <div className="alphabet-rows">
             {ALPHABET_ROWS.map((row, rowIdx) => (
               <div key={rowIdx} className="alphabet-row">
-                <svg
-                  className="alphabet-wire-svg"
-                  viewBox="0 0 1000 40"
-                  preserveAspectRatio="none"
+                <img
+                  src={row.lightsSrc}
+                  alt=""
+                  className="alphabet-row__lights-img"
                   aria-hidden="true"
-                >
-                  <path
-                    d="M 20 12 Q 140 30, 260 16 T 500 18 T 740 16 T 980 14"
-                    fill="none"
-                    stroke="#1c1914"
-                    strokeWidth="2.5"
-                  />
-                </svg>
+                />
 
-                {row.map((letter, colIdx) => {
-                  const color = BULB_COLORS[(rowIdx * 9 + colIdx) % BULB_COLORS.length];
-                  const tilt = LETTER_TILTS[(rowIdx * 5 + colIdx) % LETTER_TILTS.length];
-                  const dropY = colIdx % 3 === 1 ? 6 : colIdx % 3 === 2 ? -2 : 2;
-                  const isProgressiveLit = activeLetter === letter;
-                  const isHovered = hoveredLetter === letter;
-                  const isCompletedHighlight =
-                    stepIndex >= lettersToSpell.length && lettersToSpell.includes(letter);
-                  const isLit = isProgressiveLit || isHovered || isCompletedHighlight;
+                <div className="alphabet-row__letters">
+                  {row.letters.map((letter, colIdx) => {
+                    const color = BULB_COLORS[(rowIdx * 9 + colIdx) % BULB_COLORS.length];
+                    const isProgressiveLit = activeLetter === letter;
+                    const isHovered = hoveredLetter === letter;
+                    const isCompletedHighlight =
+                      stepIndex >= lettersToSpell.length && lettersToSpell.includes(letter);
+                    const isLit = isProgressiveLit || isHovered || isCompletedHighlight;
 
-                  return (
-                    <button
-                      key={letter}
-                      type="button"
-                      className={`alphabet-cell ${isLit ? 'is-lit' : ''} ${
-                        isProgressiveLit ? 'is-pulsing' : ''
-                      }`}
-                      style={{
-                        '--bulb-color': color,
-                        '--letter-tilt': `${tilt}deg`,
-                        '--bulb-drop': `${dropY}px`,
-                      }}
-                      onMouseEnter={() => setHoveredLetter(letter)}
-                      onMouseLeave={() => setHoveredLetter(null)}
-                      onFocus={() => setHoveredLetter(letter)}
-                      onBlur={() => setHoveredLetter(null)}
-                      aria-label={`Letter ${letter}`}
-                    >
-                      <span className="bulb-assembly" aria-hidden="true">
-                        <span className="bulb-socket" />
-                        <span className="bulb-c9" />
-                      </span>
-                      <span className="painted-letter">{letter}</span>
-                    </button>
-                  );
-                })}
+                    return (
+                      <button
+                        key={letter}
+                        type="button"
+                        className={`alphabet-cell ${isLit ? 'is-lit' : ''} ${
+                          isProgressiveLit ? 'is-pulsing' : ''
+                        }`}
+                        style={{ '--bulb-color': color }}
+                        onMouseEnter={() => setHoveredLetter(letter)}
+                        onMouseLeave={() => setHoveredLetter(null)}
+                        onFocus={() => setHoveredLetter(letter)}
+                        onBlur={() => setHoveredLetter(null)}
+                        aria-label={`Letter ${letter}`}
+                      >
+                        <span className="alphabet-bulb-glow" aria-hidden="true" />
+                        <img
+                          src={`/images/alphabet/letters/${letter}.png`}
+                          alt={letter}
+                          className="painted-letter-img"
+                          loading="lazy"
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             ))}
           </div>
