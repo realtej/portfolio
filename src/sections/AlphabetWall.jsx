@@ -80,18 +80,6 @@ export function AlphabetWall() {
 
         <div className="alphabet-wall-frame">
           <div className="alphabet-wall__lamp-glow" aria-hidden="true" />
-          <img
-            src="/images/plants/vine-hanging-mid.png"
-            alt=""
-            className="alphabet-wall__vine-top"
-            aria-hidden="true"
-          />
-          <img
-            src="/images/plants/stone-ivy-ledge.png"
-            alt=""
-            className="alphabet-wall__vine-corner"
-            aria-hidden="true"
-          />
 
           <div className="alphabet-wall__controls">
             <div className="alphabet-wall__status">

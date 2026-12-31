@@ -17,18 +17,6 @@ export function Home() {
     <section id="home" className="section section--hero is-visible" aria-label="Home">
       <div className="container">
         <div className="hero-exe-window">
-          <img
-            src="/images/plants/vine-hanging-left.png"
-            alt=""
-            className="hero-vine-left"
-            aria-hidden="true"
-          />
-          <img
-            src="/images/plants/vine-corner-right.png"
-            alt=""
-            className="hero-vine-right"
-            aria-hidden="true"
-          />
           <div className="hero-exe-main">
             <p className="hero-cmd-path">
               C:\USERS\REALTEJ\PORTFOLIO\&gt; RUN REALTEJ.EXE
