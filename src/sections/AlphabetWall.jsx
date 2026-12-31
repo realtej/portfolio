@@ -8,16 +8,18 @@ const ALPHABET_ROWS = [
 ];
 
 const BULB_COLORS = [
-  '#f43f5e',
-  '#facc15',
+  '#ff4d4d',
+  '#ffd166',
   '#4ade80',
   '#38bdf8',
   '#fb923c',
-  '#c084fc',
-  '#e879f9',
-  '#a3e635',
+  '#f472b6',
+  '#fde047',
+  '#60a5fa',
   '#f87171',
 ];
+
+const LETTER_TILTS = [-4, 3, -2, 4, -3, 2, -4, 3, -2];
 
 const WORD_PRESETS = {
   REALTEJ: ['R', 'E', 'A', 'L', 'T', 'E', 'J'],
@@ -77,6 +79,7 @@ export function AlphabetWall() {
         />
 
         <div className="alphabet-wall-frame">
+          <div className="alphabet-wall__lamp-glow" aria-hidden="true" />
           <img
             src="/images/plants/vine-hanging-mid.png"
             alt=""
@@ -111,11 +114,7 @@ export function AlphabetWall() {
               >
                 Spell TEJ
               </button>
-              <button
-                type="button"
-                className="btn"
-                onClick={handleReplay}
-              >
+              <button type="button" className="btn" onClick={handleReplay}>
                 Replay Signal
               </button>
             </div>
@@ -124,9 +123,24 @@ export function AlphabetWall() {
           <div className="alphabet-rows">
             {ALPHABET_ROWS.map((row, rowIdx) => (
               <div key={rowIdx} className="alphabet-row">
-                <div className="alphabet-wire" aria-hidden="true" />
+                <svg
+                  className="alphabet-wire-svg"
+                  viewBox="0 0 1000 40"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M 20 12 Q 140 30, 260 16 T 500 18 T 740 16 T 980 14"
+                    fill="none"
+                    stroke="#1c1914"
+                    strokeWidth="2.5"
+                  />
+                </svg>
+
                 {row.map((letter, colIdx) => {
                   const color = BULB_COLORS[(rowIdx * 9 + colIdx) % BULB_COLORS.length];
+                  const tilt = LETTER_TILTS[(rowIdx * 5 + colIdx) % LETTER_TILTS.length];
+                  const dropY = colIdx % 3 === 1 ? 6 : colIdx % 3 === 2 ? -2 : 2;
                   const isProgressiveLit = activeLetter === letter;
                   const isHovered = hoveredLetter === letter;
                   const isCompletedHighlight =
@@ -140,16 +154,22 @@ export function AlphabetWall() {
                       className={`alphabet-cell ${isLit ? 'is-lit' : ''} ${
                         isProgressiveLit ? 'is-pulsing' : ''
                       }`}
-                      style={{ '--bulb-color': color }}
+                      style={{
+                        '--bulb-color': color,
+                        '--letter-tilt': `${tilt}deg`,
+                        '--bulb-drop': `${dropY}px`,
+                      }}
                       onMouseEnter={() => setHoveredLetter(letter)}
                       onMouseLeave={() => setHoveredLetter(null)}
                       onFocus={() => setHoveredLetter(letter)}
                       onBlur={() => setHoveredLetter(null)}
                       aria-label={`Letter ${letter}`}
                     >
-                      <span className="bulb-socket" aria-hidden="true" />
-                      <span className="bulb-glass" aria-hidden="true" />
-                      <span className="handwritten-letter">{letter}</span>
+                      <span className="bulb-assembly" aria-hidden="true">
+                        <span className="bulb-socket" />
+                        <span className="bulb-c9" />
+                      </span>
+                      <span className="painted-letter">{letter}</span>
                     </button>
                   );
                 })}
