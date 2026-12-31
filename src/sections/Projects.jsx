@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { DesktopWindow } from '../components/DesktopWindow';
+import { FileExplorer } from '../components/FileExplorer';
 import { ArrowUpRightIcon } from '../components/Icons';
 import { ProjectCard } from '../components/ProjectCard';
 import { SectionHeading } from '../components/SectionHeading';
@@ -63,6 +65,12 @@ export function Projects() {
           {PROJECTS.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
           ))}
+        </div>
+
+        <div style={{ marginBottom: '36px' }}>
+          <DesktopWindow title="EXPLORER.EXE — ~/realtej/workspace" badge="INTERACTIVE">
+            <FileExplorer />
+          </DesktopWindow>
         </div>
 
         <div className="oss-panel" aria-label="Open Source and GitHub Activity">

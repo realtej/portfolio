@@ -30,8 +30,14 @@
   .projects-grid,
   .contact-grid,
   .stack-bento,
-  .oss-repos {
+  .oss-repos,
+  .file-explorer {
     grid-template-columns: 1fr;
+  }
+
+  .file-explorer__sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .hero-hanging-plant {

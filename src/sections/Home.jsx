@@ -18,7 +18,9 @@ export function Home() {
         <div className="hero-grid">
           <div className="hero-identity">
             <div className="hero-eyebrow-row">
-              <span className="tag tag--olive">PORTFOLIO // EDITION 2026</span>
+              <span className="scrapbook-stamp">EDITION // 2026</span>
+              <span className="scrapbook-stamp scrapbook-stamp--olive">FULL STACK</span>
+              <span className="scrapbook-stamp scrapbook-stamp--brass">PUNE, IN</span>
             </div>
 
             <h1 className="hero-brand-wrap">
@@ -74,6 +76,11 @@ export function Home() {
 
           <div className="hero-studio-col">
             <HeroTerminal />
+            <div className="mini-widget tilt-right" aria-label="Studio status widget">
+              <span className="mini-widget__label">SYS.UPTIME</span>
+              <span className="mini-widget__val">2024–2027 · Diploma CS</span>
+              <span className="tag tag--olive">ONLINE</span>
+            </div>
           </div>
         </div>
       </div>

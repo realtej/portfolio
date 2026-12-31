@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { DesktopWindow } from '../components/DesktopWindow';
 import { SectionHeading } from '../components/SectionHeading';
 
 const SNIPPET_TABS = {
@@ -66,16 +67,12 @@ export function About() {
         <SectionHeading
           index="02 // ABOUT.EXE"
           title="Systems thinking over collecting buzzwords"
-          subtitle="Personal profile record — loaded from local studio archive."
+          subtitle="Drag window titlebars to arrange your desktop, or minimize/expand panels."
         />
 
         <div className="about-editorial-grid">
           <div className="about-prose-col">
-            <article className="tactile-window tilt-left">
-              <div className="tactile-window__bar">
-                <span>ABOUT_ME.TXT</span>
-                <span>•••</span>
-              </div>
+            <DesktopWindow title="ABOUT_ME.TXT" badge="ARCHIVE" tilt="tilt-left">
               <div className="tactile-window__body">
                 <blockquote className="editorial-quote">
                   “What if I built that myself?”
@@ -99,7 +96,7 @@ export function About() {
                   </p>
                 </div>
               </div>
-            </article>
+            </DesktopWindow>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
@@ -149,11 +146,7 @@ export function About() {
               </div>
             </div>
 
-            <article className="tactile-window tilt-left">
-              <div className="tactile-window__bar">
-                <span>BUILD_PROCESS.EXE</span>
-                <span>FLOW</span>
-              </div>
+            <DesktopWindow title="BUILD_PROCESS.EXE" badge="FLOW" tilt="tilt-left">
               <div className="process-flow">
                 {PROCESS_STEPS.map((step, idx) => (
                   <div key={step} className="process-flow__item">
@@ -166,7 +159,7 @@ export function About() {
                   </div>
                 ))}
               </div>
-            </article>
+            </DesktopWindow>
           </div>
         </div>
       </div>

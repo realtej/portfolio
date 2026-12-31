@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { DesktopWindow } from './DesktopWindow';
 import { ArrowUpRightIcon, GithubIcon } from './Icons';
 
 const TABS = [
@@ -13,17 +14,12 @@ export function ProjectCard({ project, index = 0 }) {
   const tiltClass = index % 2 === 0 ? 'tilt-left' : 'tilt-right';
 
   return (
-    <article className={`project-window ${tiltClass}`}>
-      <div className="window-chrome">
-        <div className="window-chrome__dots" aria-hidden="true">
-          <span className="window-dot window-dot--red" />
-          <span className="window-dot window-dot--amber" />
-          <span className="window-dot window-dot--olive" />
-        </div>
-        <span className="window-chrome__title">{project.fileName}</span>
-        <span className="tag tag--brass">[ {project.status} ]</span>
-      </div>
-
+    <DesktopWindow
+      title={project.fileName}
+      badge={project.status}
+      tilt={tiltClass}
+      className="project-desktop-win"
+    >
       <div className="project-window__tabs" role="tablist" aria-label={`${project.name} views`}>
         {TABS.map((tab) => (
           <button
@@ -47,7 +43,7 @@ export function ProjectCard({ project, index = 0 }) {
               {project.name}
             </h3>
           </div>
-          <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--brass-bright)' }}>
+          <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--olive)' }}>
             {project.code}
           </span>
         </div>
@@ -96,7 +92,7 @@ export function ProjectCard({ project, index = 0 }) {
       </div>
 
       <div className="project-card__footer">
-        <span className="mono" style={{ fontSize: '0.74rem', color: 'var(--ink-light-muted)' }}>
+        <span className="mono" style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
           {project.repoUrl ? 'Public Repository' : 'Private Repo · Active Build'}
         </span>
 
@@ -126,6 +122,6 @@ export function ProjectCard({ project, index = 0 }) {
           )}
         </div>
       </div>
-    </article>
+    </DesktopWindow>
   );
 }
