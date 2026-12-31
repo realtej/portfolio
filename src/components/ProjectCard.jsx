@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { DesktopWindow } from './DesktopWindow';
 import { ArrowUpRightIcon, GithubIcon } from './Icons';
 
 const TABS = [
@@ -14,12 +13,12 @@ export function ProjectCard({ project, index = 0 }) {
   const tiltClass = index % 2 === 0 ? 'tilt-left' : 'tilt-right';
 
   return (
-    <DesktopWindow
-      title={project.fileName}
-      badge={project.status}
-      tilt={tiltClass}
-      className="project-desktop-win"
-    >
+    <article className={`project-window ${tiltClass}`}>
+      <div className="desktop-window__bar project-window__header">
+        <span className="desktop-window__title">{project.fileName}</span>
+        <span className="tag tag--brass">{project.status}</span>
+      </div>
+
       <div className="project-window__tabs" role="tablist" aria-label={`${project.name} views`}>
         {TABS.map((tab) => (
           <button
@@ -122,6 +121,6 @@ export function ProjectCard({ project, index = 0 }) {
           )}
         </div>
       </div>
-    </DesktopWindow>
+    </article>
   );
 }

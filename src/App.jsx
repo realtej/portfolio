@@ -6,10 +6,10 @@ import { ScrollProgress } from './components/ScrollProgress';
 import { SectionDivider } from './components/SectionDivider';
 import { About } from './sections/About';
 import { Achievements } from './sections/Achievements';
+import { AlphabetWall } from './sections/AlphabetWall';
 import { Contact } from './sections/Contact';
 import { Home } from './sections/Home';
 import { Journey } from './sections/Journey';
-import { PixelQuest } from './sections/PixelQuest';
 import { Projects } from './sections/Projects';
 import { Stack } from './sections/Stack';
 import { WorkLog } from './sections/WorkLog';
@@ -22,8 +22,8 @@ const SECTION_IDS = [
   'achievements',
   'journey',
   'worklog',
+  'alphabet-wall',
   'contact',
-  'pixel-quest',
 ];
 
 export default function App() {
@@ -105,9 +105,9 @@ export default function App() {
         <SectionDivider />
         <WorkLog />
         <SectionDivider />
-        <Contact />
+        <AlphabetWall />
         <SectionDivider />
-        <PixelQuest />
+        <Contact />
       </main>
       <Footer />
     </>

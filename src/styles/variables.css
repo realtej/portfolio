@@ -16,6 +16,8 @@
   --border-main: #3b3a2f;
   --border-subtle: rgba(166, 185, 155, 0.22);
   --shadow-offset: #050704;
+  --botanical-filter: brightness(0.86) contrast(1.08) saturate(0.85) drop-shadow(0 6px 10px rgba(18, 12, 8, 0.78));
+  --botanical-outline: drop-shadow(0 1px 0 #2b1d14) drop-shadow(0 -1px 0 #2b1d14);
 
   /* Exact Accents */
   --olive: #6b8e4e;
@@ -77,7 +79,9 @@
 
   --border-main: #d9c5a0;
   --border-subtle: rgba(41, 43, 36, 0.16);
-  --shadow-offset: #c4ae86;
+  --shadow-offset: rgba(180, 154, 85, 0.45);
+  --botanical-filter: brightness(1.08) saturate(1.16) sepia(0.12) drop-shadow(0 4px 6px rgba(85, 107, 47, 0.18));
+  --botanical-outline: drop-shadow(0 1px 0 rgba(85, 107, 47, 0.35));
 
   --olive: #556b2f;
   --moss: #6b8e4e;

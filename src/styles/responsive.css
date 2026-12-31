@@ -26,7 +26,9 @@
   }
 
   .hero-vine-left,
-  .hero-vine-right {
+  .hero-vine-right,
+  .alphabet-wall__vine-top,
+  .alphabet-wall__vine-corner {
     display: none;
   }
 
@@ -37,8 +39,7 @@
   .contact-grid,
   .stack-bento,
   .oss-repos,
-  .file-explorer,
-  .pixel-quest-layout {
+  .file-explorer {
     grid-template-columns: 1fr;
   }
 
