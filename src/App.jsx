@@ -6,7 +6,6 @@ import { ScrollProgress } from './components/ScrollProgress';
 import { SectionDivider } from './components/SectionDivider';
 import { About } from './sections/About';
 import { Achievements } from './sections/Achievements';
-import { AlphabetWall } from './sections/AlphabetWall';
 import { Contact } from './sections/Contact';
 import { Home } from './sections/Home';
 import { Journey } from './sections/Journey';
@@ -22,7 +21,6 @@ const SECTION_IDS = [
   'achievements',
   'journey',
   'worklog',
-  'alphabet-wall',
   'contact',
 ];
 
@@ -30,9 +28,9 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('realtej-theme') || 'dark';
+      return localStorage.getItem('realtej-theme') || 'light';
     } catch {
-      return 'dark';
+      return 'light';
     }
   });
 
@@ -104,8 +102,6 @@ export default function App() {
         <Journey />
         <SectionDivider />
         <WorkLog />
-        <SectionDivider />
-        <AlphabetWall />
         <SectionDivider />
         <Contact />
       </main>

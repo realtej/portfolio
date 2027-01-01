@@ -1,47 +1,45 @@
 :root,
-[data-theme='dark'] {
-  /* DARK MODE (Default Vibe) */
-  --bg-main: #0b0f0a;
-  --bg-card: #242b1e;
-  --bg-card-alt: #1a1f16;
-  --bg-tint: #1a1f16;
-  --bg-nav: rgba(11, 15, 10, 0.94);
-  --bg-weave: rgba(107, 142, 78, 0.055);
-  --lamp-glow: rgba(180, 154, 85, 0.14);
+[data-theme='light'] {
+  /* Exact Screenshot Pink-Gingham & Wine-Burgundy Theme */
+  --bg-main: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-alt: #fdf2f8;
+  --bg-tint: #fce7f3;
+  --bg-nav: #ffffff;
+  --bg-weave: rgba(251, 207, 232, 0.52);
+  --lamp-glow: transparent;
 
-  --text-primary: #e5e8d9;
-  --text-muted: #a6b99b;
-  --text-inverse: #0b0f0a;
+  --text-primary: #3b0a18;
+  --text-muted: #7a3e4e;
+  --text-inverse: #ffffff;
 
-  --border-main: #3b3a2f;
-  --border-subtle: rgba(166, 185, 155, 0.22);
-  --shadow-offset: #050704;
-  --botanical-filter: brightness(0.86) contrast(1.08) saturate(0.85) drop-shadow(0 6px 10px rgba(18, 12, 8, 0.78));
-  --botanical-outline: drop-shadow(0 1px 0 #2b1d14) drop-shadow(0 -1px 0 #2b1d14);
+  --border-main: #5e0b22;
+  --border-subtle: rgba(94, 11, 34, 0.25);
+  --shadow-offset: #5e0b22;
 
   /* Exact Accents */
-  --olive: #6b8e4e;
-  --moss: #87945b;
-  --olive-soft: rgba(107, 142, 78, 0.18);
-  --brass: #b49a55;
-  --brass-bright: #c9ae66;
-  --brass-soft: rgba(180, 154, 85, 0.18);
-  --burgundy: #6b8e4e;
-  --plum: #87945b;
-  --terracotta: #a66a4c;
-  --burgundy-soft: rgba(107, 142, 78, 0.16);
+  --olive: #f43f5e;
+  --moss: #e11d48;
+  --olive-soft: rgba(244, 63, 94, 0.12);
+  --brass: #facc15;
+  --brass-bright: #fde047;
+  --brass-soft: rgba(250, 204, 21, 0.24);
+  --burgundy: #6d132f;
+  --plum: #881337;
+  --terracotta: #f43f5e;
+  --burgundy-soft: rgba(109, 19, 47, 0.1);
 
   /* Retro Terminal / CRT Surfaces */
-  --term-bg: #0b0f0a;
-  --term-elevated: #1a1f16;
-  --term-text: #e5e8d9;
-  --term-muted: #a6b99b;
-  --crt-green: #6b8e4e;
+  --term-bg: #0c120c;
+  --term-elevated: #141c14;
+  --term-text: #f8fafc;
+  --term-muted: #cbd5e1;
+  --crt-green: #4ade80;
 
   /* Status */
-  --status-active: #6b8e4e;
-  --status-dev: #b49a55;
-  --status-exp: #a66a4c;
+  --status-active: #4ade80;
+  --status-dev: #facc15;
+  --status-exp: #fb7185;
 
   /* Exact Fonts */
   --font-pixel: 'Jersey 10', 'Silkscreen', monospace;
@@ -63,44 +61,38 @@
   --transition-base: 260ms var(--ease-out);
 }
 
-[data-theme='light'] {
-  /* LIGHT MODE (Clean & Warm) */
-  --bg-main: #f3f0e5;
-  --bg-card: #f7f5ec;
-  --bg-card-alt: #ffffff;
-  --bg-tint: #ffffff;
-  --bg-nav: rgba(255, 255, 255, 0.94);
-  --bg-weave: rgba(217, 197, 160, 0.32);
-  --lamp-glow: rgba(180, 154, 85, 0.22);
+[data-theme='dark'] {
+  /* Dark Studio Theme */
+  --bg-main: #181014;
+  --bg-card: #22161b;
+  --bg-card-alt: #2b1c22;
+  --bg-tint: #281920;
+  --bg-nav: rgba(24, 16, 20, 0.96);
+  --bg-weave: rgba(244, 63, 94, 0.06);
+  --lamp-glow: rgba(244, 63, 94, 0.08);
 
-  --text-primary: #292b24;
-  --text-muted: #687052;
-  --text-inverse: #f7f5ec;
+  --text-primary: #fdf2f8;
+  --text-muted: #d6b8c4;
+  --text-inverse: #181014;
 
-  --border-main: #d9c5a0;
-  --border-subtle: rgba(41, 43, 36, 0.16);
-  --shadow-offset: rgba(180, 154, 85, 0.45);
-  --botanical-filter: brightness(1.08) saturate(1.16) sepia(0.12) drop-shadow(0 4px 6px rgba(85, 107, 47, 0.18));
-  --botanical-outline: drop-shadow(0 1px 0 rgba(85, 107, 47, 0.35));
+  --border-main: #9f1239;
+  --border-subtle: rgba(253, 242, 248, 0.2);
+  --shadow-offset: #090507;
 
-  --olive: #556b2f;
-  --moss: #6b8e4e;
-  --olive-soft: rgba(85, 107, 47, 0.14);
-  --brass: #b49a55;
-  --brass-bright: #c9ae66;
-  --brass-soft: rgba(180, 154, 85, 0.2);
-  --burgundy: #556b2f;
-  --plum: #6b8e4e;
-  --terracotta: #a66a4c;
-  --burgundy-soft: rgba(85, 107, 47, 0.14);
+  --olive: #fb7185;
+  --moss: #f43f5e;
+  --olive-soft: rgba(251, 113, 133, 0.18);
+  --brass: #facc15;
+  --brass-bright: #fde047;
+  --brass-soft: rgba(250, 204, 21, 0.18);
+  --burgundy: #881337;
+  --plum: #9f1239;
+  --terracotta: #fb7185;
+  --burgundy-soft: rgba(136, 19, 55, 0.25);
 
-  --term-bg: #1a1f16;
-  --term-elevated: #242b1e;
-  --term-text: #e5e8d9;
-  --term-muted: #a6b99b;
-  --crt-green: #87945b;
-
-  --status-active: #556b2f;
-  --status-dev: #b49a55;
-  --status-exp: #a66a4c;
+  --term-bg: #0c120c;
+  --term-elevated: #141c14;
+  --term-text: #fdf2f8;
+  --term-muted: #d6b8c4;
+  --crt-green: #4ade80;
 }
