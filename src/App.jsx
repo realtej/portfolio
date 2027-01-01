@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
+import { LivingBackdrop } from './components/LivingBackdrop';
 import { MarqueeBanner } from './components/MarqueeBanner';
 import { Navbar } from './components/Navbar';
 import { ScrollProgress } from './components/ScrollProgress';
@@ -24,11 +25,29 @@ const SECTION_IDS = [
   'contact',
 ];
 
+const WEATHER_ORDER = ['clear', 'rain', 'breeze'];
+
+function getInitialTimeOfDay() {
+  const hour = new Date().getHours();
+  if (hour >= 6 && hour < 12) return 'morning';
+  if (hour >= 12 && hour < 18) return 'afternoon';
+  return 'night';
+}
+
 export default function App() {
   const [activeSection, setActiveSection] = useState('home');
+  const [timeOfDay, setTimeOfDay] = useState(getInitialTimeOfDay);
+  const [weather, setWeather] = useState('clear');
+  const [lampOn, setLampOn] = useState(() => {
+    try {
+      return localStorage.getItem('realtej-lamp') !== 'off';
+    } catch {
+      return true;
+    }
+  });
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('realtej-theme') || 'light';
+      return localStorage.getItem('realtej-theme') || (getInitialTimeOfDay() === 'night' ? 'dark' : 'light');
     } catch {
       return 'light';
     }
@@ -36,12 +55,15 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-time', timeOfDay);
+    document.documentElement.setAttribute('data-lamp', lampOn ? 'on' : 'off');
     try {
       localStorage.setItem('realtej-theme', theme);
+      localStorage.setItem('realtej-lamp', lampOn ? 'on' : 'off');
     } catch {
       // ignore storage errors
     }
-  }, [theme]);
+  }, [theme, timeOfDay, lampOn]);
 
   useEffect(() => {
     const navObserver = new IntersectionObserver(
@@ -84,12 +106,32 @@ export default function App() {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
+  const handleChangeTime = (nextTime) => {
+    setTimeOfDay(nextTime);
+    setTheme(nextTime === 'night' ? 'dark' : 'light');
+  };
+
+  const handleCycleWeather = () => {
+    setWeather((prev) => {
+      const idx = WEATHER_ORDER.indexOf(prev);
+      return WEATHER_ORDER[(idx + 1) % WEATHER_ORDER.length];
+    });
+  };
+
   return (
     <>
+      <LivingBackdrop timeOfDay={timeOfDay} weather={weather} lampOn={lampOn} />
       <ScrollProgress />
       <Navbar activeSection={activeSection} theme={theme} onToggleTheme={toggleTheme} />
       <main>
-        <Home />
+        <Home
+          timeOfDay={timeOfDay}
+          onChangeTime={handleChangeTime}
+          weather={weather}
+          onCycleWeather={handleCycleWeather}
+          lampOn={lampOn}
+          onToggleLamp={() => setLampOn((prev) => !prev)}
+        />
         <MarqueeBanner />
         <About />
         <SectionDivider />
