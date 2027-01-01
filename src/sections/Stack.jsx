@@ -1,49 +1,5 @@
-import { useState } from 'react';
 import { SectionHeading } from '../components/SectionHeading';
 import { STACK_CATEGORIES, STACK_LEVELS } from '../data/stack';
-
-const LEVEL_LABELS = {
-  active: 'BUILDING WITH',
-  learning: 'CURRENTLY LEARNING',
-  exploring: 'EXPLORING',
-};
-
-function TechLogoTile({ item }) {
-  const [imgFailed, setImgFailed] = useState(false);
-
-  return (
-    <div className="tech-tile" tabIndex={0} aria-label={`${item.name}: ${item.use}`}>
-      <span
-        className={`tech-tile__dot stack-dot stack-dot--${item.level}`}
-        aria-hidden="true"
-      />
-
-      {!imgFailed ? (
-        <img
-          src={item.icon}
-          alt={item.name}
-          className="tech-tile__logo"
-          loading="lazy"
-          onError={() => setImgFailed(true)}
-        />
-      ) : (
-        <span className="tech-tile__fallback">
-          {item.name.slice(0, 2).toUpperCase()}
-        </span>
-      )}
-
-      <div className="tech-popover" role="tooltip">
-        <div className="tech-popover__header">
-          <span className="tech-popover__name">{item.name}</span>
-          <span className={`tech-popover__level tech-popover__level--${item.level}`}>
-            {LEVEL_LABELS[item.level]}
-          </span>
-        </div>
-        <p className="tech-popover__use">{item.use}</p>
-      </div>
-    </div>
-  );
-}
 
 export function Stack() {
   return (
@@ -52,7 +8,7 @@ export function Stack() {
         <SectionHeading
           index="TECHNICAL PANELS"
           title="SKILLS.EXE"
-          subtitle="Technologies I am learning and using inside real projects. Hover or focus any logo to inspect its role."
+          subtitle="Technologies I am learning and using inside real projects."
         />
 
         <div className="stack-legend" aria-label="Proficiency Legend">
@@ -91,9 +47,20 @@ export function Stack() {
                     {badgeText}
                   </span>
                 </div>
-                <div className="tech-logo-grid">
+
+                <div className="skill-pill-grid">
                   {category.items.map((item) => (
-                    <TechLogoTile key={`${category.id}-${item.name}`} item={item} />
+                    <span
+                      key={`${category.id}-${item.name}`}
+                      className="skill-pill"
+                      title={item.use}
+                    >
+                      <span
+                        className={`stack-dot stack-dot--${item.level}`}
+                        aria-hidden="true"
+                      />
+                      <span>{item.name}</span>
+                    </span>
                   ))}
                 </div>
               </article>

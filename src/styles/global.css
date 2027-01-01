@@ -1178,12 +1178,12 @@ button {
 
 .crt-screen {
   padding: 14px 16px;
-  background-color: #141914;
-  border: 1.5px solid var(--olive);
+  background-color: var(--term-bg);
+  border: 1.5px solid var(--border-main);
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: #a3e635;
+  color: var(--crt-green);
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -1398,8 +1398,30 @@ button {
   letter-spacing: 0.08em;
 }
 
-.stack-card .tech-logo-grid {
+.stack-card .skill-pill-grid {
   padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  background-color: var(--bg-tint);
+  border: 1.5px solid var(--border-main);
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.skill-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
 }
 
 .stack-dot {
