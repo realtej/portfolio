@@ -25,12 +25,13 @@ const SECTION_IDS = [
   'contact',
 ];
 
-const WEATHER_ORDER = ['clear', 'rain', 'breeze'];
+const WEATHER_ORDER = ['clear', 'rain', 'snow', 'breeze'];
 
 function getInitialTimeOfDay() {
   const hour = new Date().getHours();
   if (hour >= 6 && hour < 12) return 'morning';
-  if (hour >= 12 && hour < 18) return 'afternoon';
+  if (hour >= 12 && hour < 17) return 'afternoon';
+  if (hour >= 17 && hour < 20) return 'sunset';
   return 'night';
 }
 
@@ -108,7 +109,7 @@ export default function App() {
 
   const handleChangeTime = (nextTime) => {
     setTimeOfDay(nextTime);
-    setTheme(nextTime === 'night' ? 'dark' : 'light');
+    setTheme(nextTime === 'night' || nextTime === 'sunset' ? 'dark' : 'light');
   };
 
   const handleCycleWeather = () => {

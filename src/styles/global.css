@@ -2254,6 +2254,134 @@ button {
   }
 }
 
+/* Layered Balcony Scene Compositor (Unified 480x360 Transparent PNG Stack) */
+.balcony-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 2px solid var(--border-main);
+  background-color: #160f1d;
+}
+
+.balcony-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.balcony-layer--sky {
+  z-index: 1;
+  transition: opacity 450ms ease;
+}
+
+.balcony-layer--twinkle {
+  z-index: 2;
+  animation: lamp-breathe 4s ease-in-out infinite;
+}
+
+.balcony-layer--birds {
+  z-index: 3;
+  animation: birds-glide 14s ease-in-out infinite;
+}
+
+.balcony-layer--clouds {
+  z-index: 4;
+  opacity: 0.85;
+  animation: balcony-clouds 22s linear infinite;
+}
+
+@keyframes balcony-clouds {
+  0% {
+    transform: translateX(-6%);
+  }
+  50% {
+    transform: translateX(6%);
+  }
+  100% {
+    transform: translateX(-6%);
+  }
+}
+
+.balcony-layer--city {
+  z-index: 5;
+}
+
+.balcony-layer--haze {
+  z-index: 6;
+  opacity: 0.65;
+}
+
+.balcony-layer--rain {
+  z-index: 7;
+  animation: rain-fall-layer 0.7s linear infinite;
+}
+
+.balcony-layer--snow {
+  z-index: 7;
+  animation: snow-fall-layer 3.2s linear infinite;
+}
+
+.balcony-layer--leaves {
+  z-index: 7;
+  animation: leaves-drift 4.5s ease-in-out infinite;
+}
+
+@keyframes rain-fall-layer {
+  0% {
+    transform: translateY(-6%);
+  }
+  100% {
+    transform: translateY(6%);
+  }
+}
+
+@keyframes snow-fall-layer {
+  0% {
+    transform: translate(-2%, -5%);
+  }
+  100% {
+    transform: translate(2%, 5%);
+  }
+}
+
+@keyframes leaves-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(4%, 3%) rotate(1deg);
+  }
+}
+
+.balcony-layer--sunlight {
+  z-index: 8;
+  mix-blend-mode: screen;
+  opacity: 0.65;
+}
+
+.balcony-layer--fg {
+  z-index: 9;
+}
+
+.balcony-lantern-spill {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 36% at 91% 22%,
+    rgba(255, 190, 92, 0.36),
+    transparent 70%
+  );
+  animation: lamp-breathe 4.5s ease-in-out infinite;
+}
+
 /* Studio Room & Interactive Desk Scene */
 .hero-studio-split {
   display: grid;
